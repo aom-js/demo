@@ -1,9 +1,10 @@
-import { afterEach, beforeEach, expect, test } from "bun:test";
+import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { db } from "@/config/db";
 import * as entities from "@/entities";
 import { router } from "@/modules/admin/router";
 import { Item } from "@/modules/admin/routes/items/routes";
 import { Attachment, Attachments } from "@/modules/admin/routes/publications/attachments/routes";
+import { PublicationsData } from "@/modules/admin/routes/publications/init/data";
 import { Publication, Publications } from "@/modules/admin/routes/publications/routes";
 import { materialize, type Graph } from "~test/fixtures/materialize";
 import { staff, world } from "~test/fixtures/world";
@@ -76,10 +77,29 @@ test("/set заменяет публикацию и все вложения", as
 test("одновременные /set: остаётся один набор вложений, а не их смесь", async () => {
   const set = (name: string) =>
     call(Publication.Set, { params: params("обзор"), body: { publication: {}, attachments: [item(name), item(name)] } });
-  await Promise.all(["лампа", "стол", "лампа", "стол"].map(set));
+  await Promise.all(Array.from({ length: 10 }, (_, n) => set(n % 2 ? "лампа" : "стол")));
   const names = attached(await call(Publication.Index, { params: params("обзор") }));
   expect(names).toHaveLength(2);
   expect(new Set(names).size).toBe(1);
+});
+
+test("/set: сбой после удаления прежних вложений отменяет всё", async () => {
+  const { removeAttachments } = PublicationsData.prototype;
+  const broken = spyOn(PublicationsData.prototype, "removeAttachments").mockImplementation(async function (
+    this: PublicationsData,
+  ) {
+    await removeAttachments.call(this);
+    throw new Error("сбой");
+  });
+  try {
+    const body = { publication: { title: "Не та" }, attachments: [item("стол")] };
+    await expect(call(Publication.Set, { params: params("обзор"), body })).rejects.toThrow("сбой");
+  } finally {
+    broken.mockRestore();
+  }
+  const publication = await call(Publication.Index, { params: params("обзор") });
+  expect(publication.title).toStartWith("обзор");
+  expect(attached(publication)).toEqual(["лампа", "editor"]);
 });
 
 test("/set с одним неверным вложением — 400: прежние заголовок и вложения на месте", async () => {
