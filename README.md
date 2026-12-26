@@ -54,6 +54,7 @@ bun run test:http     # нужны PostgreSQL и NATS
 
 - [какие приёмы показаны и где их код](docs/composition.md);
 - [путь одного запроса](docs/request-lifecycle.md);
-- [как добавить свой раздел](docs/cookbook.md).
+- [как добавить свой раздел](docs/cookbook.md);
+- [инструкция для языковой модели](docs/harness.md) — если код будет менять агент.
 
 Лицензия — [MIT](LICENSE).
