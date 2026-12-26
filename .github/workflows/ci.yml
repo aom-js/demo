@@ -1,0 +1,42 @@
+# Те же команды, что и на своей машине: docs/testing.md
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: 1.4.3
+
+jobs:
+  offline:
+    name: типы и тесты без инфраструктуры
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run test:types
+      - run: bun run test
+
+  live:
+    name: PostgreSQL, NATS, службы по HTTP
+    needs: offline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: docker compose up -d --wait
+      # тестовую базу aom_demo_test прогон создаёт сам и накатывает на неё миграции
+      - run: bun run test:live
+      - run: bun run test:http
+      - name: миграции и данные для показа на рабочей базе
+        run: bun run migrations:apply && bun run seed
