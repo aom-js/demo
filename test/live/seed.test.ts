@@ -1,4 +1,4 @@
-import { afterAll, expect, test } from "bun:test";
+import { afterAll, beforeAll, expect, test } from "bun:test";
 import { db } from "@/config/db";
 import { router } from "@/modules/public/router";
 import { Items } from "@/modules/public/routes/items/routes";
@@ -6,6 +6,8 @@ import { Publications } from "@/modules/public/routes/publications/routes";
 import { seed, unseed } from "../../scripts/seed";
 import { context } from "~test/helpers/context";
 
+// и до прогона: прошлый могли оборвать
+beforeAll(() => unseed(db.em.fork()));
 afterAll(() => unseed(db.em.fork()));
 
 const rows = async () => {
