@@ -31,4 +31,5 @@ export const en: Record<keyof typeof ru, string> = {
   FILE_NOT_READY: "The image is not ready, try again later",
   FILE_TOO_LARGE: "The file is too large or there are too many files",
   FILE_WRONG_FORM: "Expected a form with non-empty files",
+  ERROR_WRONG_FORM: "A field has the wrong shape",
 };

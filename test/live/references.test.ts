@@ -54,7 +54,11 @@ test("число строк равно длине списка без стран
   expect((await call(Marketplaces.Total)).value).toBe(all.length);
   const page = await call(Marketplaces.Index, { query: { limit: "2", offset: "1" } });
   expect(ids(page)).toEqual(ids(all).slice(1, 3));
-  await expect(call(Marketplaces.Index, { query: { limit: "abc" } })).rejects.toMatchObject({ status: 400 });
+  for (const query of [{ limit: "abc" }, { limit: "1.5" }, { offset: "0.5" }]) {
+    await expect(call(Marketplaces.Index, { query })).rejects.toMatchObject({ status: 400 });
+  }
+  const currency = { name: "Дробь", symbol: "?", isoName: "XXX", isoCode: 1.5 };
+  await expect(call(Currencies.Add, { body: currency })).rejects.toMatchObject({ status: 400 });
 });
 
 test("отбор стран: код и «включена» действуют вместе", async () => {
@@ -62,6 +66,7 @@ test("отбор стран: код и «включена» действуют �
   const off = await add(Countries.Add, entities.Countries, { name: "Выключена", code: "QX", enabled: false });
   expect(ids(await call(Countries.Index, { query: { code: "QX" } }))).toEqual([off.id, on.id]);
   expect(ids(await call(Countries.Index, { query: { code: "QX", enabled: "true" } }))).toEqual([on.id]);
+  expect(ids(await call(Countries.Index, { query: { id: [on.id], code: "", name: "" } }))).toEqual([on.id]);
 });
 
 test("площадки страны заменяются списком; чужой id — 400 с именем поля", async () => {

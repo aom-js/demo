@@ -13,7 +13,7 @@ let g: Graph;
 beforeEach(async () => {
   g = await materialize(
     world((w) => {
-      staff(["Publications_Add"])(w);
+      staff(["Publications_Add", "Publications_Index", "Publication_Index", "Publication_Patch"])(w);
       w.item("лампа");
       w.item("стол");
       w.publication("обзор", { author: "root", attachments: [{ item: "лампа" }, { user: "editor" }] });
@@ -48,6 +48,20 @@ test("автор новой публикации — тот, кто её соз�
   expect(created.user.id).toBe(g.ids.editor);
   expect(created.filesAspectRatio).toBe("4:5");
   expect([...created.files].map(({ id }: any) => id)).toEqual([c, a, b]);
+});
+
+test("об авторе раздел публикаций говорит только имя: остальное — в разделе пользователей", async () => {
+  await db.em.fork().nativeUpdate(entities.Users, g.ids.root, {
+    profile: { name: "Анна", surname: "Ли", birthDate: "1990-01-01", description: "тайна" },
+  });
+  const author = { id: g.ids.root, profile: { name: "Анна", surname: "Ли" } };
+  const card = await call(Publication.Index, { params: params("обзор") }, "editor");
+  const [listed] = await call(Publications.Index, { query: { id: [g.ids.обзор] } }, "editor");
+  const saved = await call(Publication.Patch, { params: params("обзор"), body: { content: "Текст" } }, "editor");
+  for (const publication of [card, listed, saved]) {
+    const { user } = JSON.parse(JSON.stringify(publication));
+    expect(user).toEqual({ ...author, ident: expect.any(Number) });
+  }
 });
 
 test("файл не картинка — 400", async () => {

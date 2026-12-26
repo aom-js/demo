@@ -84,6 +84,13 @@ export class UserLogins {
   @Next(LoginsData.List)
   static async Index() {}
 
+  @Get("/total")
+  @Title("Сколько логинов у пользователя")
+  @Before(LoginsData.OfUser, LoginsData.Query)
+  @AccessController.TypesRequired(Permissions.ADMIN)
+  @Next(LoginsData.Count)
+  static async Total() {}
+
   @Post("/")
   @Title("Добавить логин")
   @Before(UsersData.ById, LoginBody.Normalize)

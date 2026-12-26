@@ -28,6 +28,6 @@ export class CategoriesFilter extends QueryStringBuilder(CategoriesFilterDTO) {
   @Middleware()
   @Before(CategoriesFilter.Query, CategoriesData.Query)
   static async Apply(@This() { query }: CategoriesFilter, @This(CategoriesData) data: CategoriesData) {
-    data.filter(query, { name: query.name && contains(query.name) });
+    data.filter(query, { name: contains(query.name) });
   }
 }

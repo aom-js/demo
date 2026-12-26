@@ -21,6 +21,7 @@
 |---|---|---|
 | Одно описание поля: таблица, проверка и OpenAPI | [основа сущностей](../src/common/entities.ts) | [схема базы](../test/live/schema.test.ts) |
 | Тело запроса собирается из сущности: `PickType`, `PartialType` | [тело товара](../src/modules/admin/routes/items/init/schemas.ts) | [товары](../test/live/items.test.ts) |
+| Своя проверка поверх движка: поле не той формы — 400 с его именем | [`BodyBuilder`](../src/common/controllers/body.ts) | [форма тела](../test/body.test.ts) |
 | Билдеры тела, строки запроса и параметра адреса | [данные товара](../src/modules/admin/routes/items/init/data.ts) | [справочники](../test/live/references.test.ts) |
 | Условия видимости — в одном методе, а не в каждом маршруте | [`VISIBLE`](../src/common/visible.ts) | [открытое API](../test/live/public.test.ts) |
 | Ответ беднее таблицы: внутренние поля наружу не выходят | [публикация для посетителя](../src/modules/public/routes/publications/init/data.ts) | [автор скрыт](../test/live/public.test.ts) |
@@ -61,6 +62,7 @@
 | Приём | Код | Тест |
 |---|---|---|
 | Карта API, OpenAPI и Swagger у каждой службы | [корень](../src/common/controllers/root.ts) | [корни служб](../test/roots.test.ts) |
+| Журнал запросов: маршрут, код и время, без тел и токенов | [журнал](../src/config/aom.ts) | [весь путь по сети](../test/http/smoke.test.ts) |
 | Настройки проверяются при старте | [настройки](../src/config/config.ts) | [настройки](../test/config.test.ts) |
 | Остановка по порядку | [остановка](../src/config/shutdown.ts) | [службы](../test/http/services.test.ts) |
 | Зонд: шаги маршрута выполняются без сети и базы | [зонды стран](../src/modules/admin/routes/references/countries/init/probes.ts) | [их запуск](../src/modules/admin/routes/references/countries/init/probes.test.ts), [правила цепочек](../test/chains.test.ts) |

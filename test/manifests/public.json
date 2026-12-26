@@ -8,10 +8,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Mcp_CheckOrigin",
           "origin": "Mcp_PostOnly",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -24,7 +48,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Mcp_PostOnly",
           "origin": "Mcp_PostOnly",
           "via": "endpoint",
@@ -47,6 +71,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "ModuleRoot_Index",
           "origin": "ModuleRoot_Index",
           "via": "endpoint",
@@ -78,6 +126,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -90,11 +162,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ItemsFilter_Query",
           "origin": "ItemsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -118,11 +190,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "ItemsData_Query",
           "origin": "ItemsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "collector",
           "parameters": [
             {
@@ -137,11 +209,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "ItemsFilter_Apply",
           "origin": "Items_Index",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -157,7 +229,7 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "Items_Index",
           "origin": "Items_Index",
           "via": "endpoint",
@@ -168,11 +240,11 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "QueryStringPager_Query",
           "origin": "ItemsData_List",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "input",
           "parameters": [
             {
@@ -194,12 +266,12 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "ItemsData_List",
           "origin": "Items_Index",
           "via": "next",
           "viaGroup": "Items_Index",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -227,6 +299,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -239,7 +335,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Categories_Tag",
           "origin": "Categories",
           "via": "class-before",
@@ -252,11 +348,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "CategoriesFilter_Query",
           "origin": "CategoriesFilter_Apply",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "input",
           "parameters": [
             {
@@ -279,11 +375,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "CategoriesData_Query",
           "origin": "CategoriesFilter_Apply",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "collector",
           "parameters": [
             {
@@ -298,11 +394,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "CategoriesFilter_Apply",
           "origin": "Categories_Index",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -318,7 +414,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "Categories_Index",
           "origin": "Categories_Index",
           "via": "endpoint",
@@ -329,11 +425,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "QueryStringPager_Query",
           "origin": "CategoriesData_List",
           "via": "before",
-          "parent": 7,
+          "parent": 8,
           "kind": "input",
           "parameters": [
             {
@@ -355,12 +451,12 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "CategoriesData_List",
           "origin": "Categories_Index",
           "via": "next",
           "viaGroup": "Categories_Index",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -388,6 +484,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -400,7 +520,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Categories_Tag",
           "origin": "Categories",
           "via": "class-before",
@@ -413,11 +533,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "CategoryID_PathID",
           "origin": "CategoriesData_ById",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -426,11 +546,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "CategoryID_PathValue",
           "origin": "CategoryID_PathID",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -446,11 +566,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "CategoryID_Assign",
           "origin": "CategoryID_PathValue",
           "via": "after",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -462,11 +582,11 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "CategoriesData_Query",
           "origin": "CategoriesData_ById",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "collector",
           "parameters": [
             {
@@ -481,11 +601,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "CategoriesData_ById",
           "origin": "Category_Index",
           "via": "before",
-          "parent": 8,
+          "parent": 9,
           "kind": "step",
           "parameters": [
             {
@@ -501,11 +621,11 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "CategoriesData_Define",
           "origin": "CategoriesData_ById",
           "via": "after",
-          "parent": 6,
+          "parent": 7,
           "kind": "step",
           "parameters": [
             {
@@ -517,7 +637,7 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "Category_Index",
           "origin": "Category_Index",
           "via": "endpoint",
@@ -530,12 +650,12 @@
           "hooks": []
         },
         {
-          "i": 9,
+          "i": 10,
           "step": "CategoriesData_Value",
           "origin": "Category_Index",
           "via": "next",
           "viaGroup": "Category_Index",
-          "parent": 8,
+          "parent": 9,
           "kind": "step",
           "parameters": [
             {
@@ -555,6 +675,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -567,7 +711,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Categories_Tag",
           "origin": "Categories",
           "via": "class-before",
@@ -580,11 +724,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "CategoriesFilter_Query",
           "origin": "CategoriesFilter_Apply",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "input",
           "parameters": [
             {
@@ -607,11 +751,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "CategoriesData_Query",
           "origin": "CategoriesFilter_Apply",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "collector",
           "parameters": [
             {
@@ -626,11 +770,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "CategoriesFilter_Apply",
           "origin": "Categories_Total",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -646,7 +790,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "Categories_Total",
           "origin": "Categories_Total",
           "via": "endpoint",
@@ -657,12 +801,12 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "CategoriesData_Count",
           "origin": "Categories_Total",
           "via": "next",
           "viaGroup": "Categories_Total",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -686,6 +830,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -698,11 +866,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ItemID_PathID",
           "origin": "ItemsData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -711,11 +879,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "ItemID_PathValue",
           "origin": "ItemID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -731,11 +899,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "ItemID_Assign",
           "origin": "ItemID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -747,11 +915,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "ItemsData_Query",
           "origin": "ItemsData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -766,11 +934,11 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "ItemsData_ById",
           "origin": "Item_Index",
           "via": "before",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -786,11 +954,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "ItemsData_Define",
           "origin": "ItemsData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -802,7 +970,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "Item_Index",
           "origin": "Item_Index",
           "via": "endpoint",
@@ -815,12 +983,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "ItemsData_Value",
           "origin": "Item_Index",
           "via": "next",
           "viaGroup": "Item_Index",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -840,6 +1008,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Items_Tag",
           "origin": "Items",
           "via": "class-before",
@@ -852,11 +1044,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ItemsFilter_Query",
           "origin": "ItemsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -880,11 +1072,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "ItemsData_Query",
           "origin": "ItemsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "collector",
           "parameters": [
             {
@@ -899,11 +1091,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "ItemsFilter_Apply",
           "origin": "Items_Total",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -919,7 +1111,7 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "Items_Total",
           "origin": "Items_Total",
           "via": "endpoint",
@@ -930,12 +1122,12 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "ItemsData_Count",
           "origin": "Items_Total",
           "via": "next",
           "viaGroup": "Items_Total",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -955,10 +1147,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Mcp_CheckOrigin",
           "origin": "Mcp_PostOnly",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -971,7 +1187,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Mcp_PostOnly",
           "origin": "Mcp_PostOnly",
           "via": "endpoint",
@@ -998,6 +1214,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Publications_Tag",
           "origin": "Publications",
           "via": "class-before",
@@ -1010,11 +1250,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "PublicationsFilter_Query",
           "origin": "PublicationsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -1037,11 +1277,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "PublicationsData_Query",
           "origin": "PublicationsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "collector",
           "parameters": [
             {
@@ -1056,11 +1296,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "PublicationsFilter_Apply",
           "origin": "Publications_Index",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -1076,7 +1316,7 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "Publications_Index",
           "origin": "Publications_Index",
           "via": "endpoint",
@@ -1087,11 +1327,11 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "QueryStringPager_Query",
           "origin": "PublicationsData_List",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "input",
           "parameters": [
             {
@@ -1113,12 +1353,12 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "PublicationsData_List",
           "origin": "Publications_Index",
           "via": "next",
           "viaGroup": "Publications_Index",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -1146,6 +1386,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Publications_Tag",
           "origin": "Publications",
           "via": "class-before",
@@ -1154,173 +1418,6 @@
           "parameters": [],
           "creates": [
             "Publications"
-          ],
-          "hooks": []
-        },
-        {
-          "i": 1,
-          "step": "PublicationID_PathID",
-          "origin": "PublicationsData_ById",
-          "via": "before",
-          "parent": 5,
-          "kind": "input",
-          "parameters": [],
-          "creates": [
-            "PublicationID"
-          ],
-          "hooks": []
-        },
-        {
-          "i": 2,
-          "step": "PublicationID_PathValue",
-          "origin": "PublicationID_PathID",
-          "via": "after",
-          "parent": 1,
-          "kind": "input",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationID"
-            },
-            {
-              "kind": "values",
-              "source": "params"
-            }
-          ],
-          "creates": [],
-          "hooks": []
-        },
-        {
-          "i": 3,
-          "step": "PublicationID_Assign",
-          "origin": "PublicationID_PathValue",
-          "via": "after",
-          "parent": 2,
-          "kind": "input",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationID"
-            }
-          ],
-          "creates": [],
-          "hooks": []
-        },
-        {
-          "i": 4,
-          "step": "PublicationsData_Query",
-          "origin": "PublicationsData_ById",
-          "via": "before",
-          "parent": 5,
-          "kind": "collector",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationsData"
-            }
-          ],
-          "creates": [
-            "PublicationsData",
-            "DBData"
-          ],
-          "hooks": []
-        },
-        {
-          "i": 5,
-          "step": "PublicationsData_ById",
-          "origin": "Publication_Index",
-          "via": "before",
-          "parent": 7,
-          "kind": "step",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationsData"
-            },
-            {
-              "kind": "this",
-              "subject": "PublicationID"
-            }
-          ],
-          "creates": [],
-          "hooks": []
-        },
-        {
-          "i": 6,
-          "step": "PublicationsData_Define",
-          "origin": "PublicationsData_ById",
-          "via": "after",
-          "parent": 5,
-          "kind": "step",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationsData"
-            }
-          ],
-          "creates": [],
-          "hooks": []
-        },
-        {
-          "i": 7,
-          "step": "Publication_Index",
-          "origin": "Publication_Index",
-          "via": "endpoint",
-          "parent": -1,
-          "kind": "handler",
-          "parameters": [],
-          "creates": [
-            "Publication"
-          ],
-          "hooks": []
-        },
-        {
-          "i": 8,
-          "step": "PublicationsData_Value",
-          "origin": "Publication_Index",
-          "via": "next",
-          "viaGroup": "Publication_Index",
-          "parent": 7,
-          "kind": "step",
-          "parameters": [
-            {
-              "kind": "this",
-              "subject": "PublicationsData"
-            }
-          ],
-          "creates": [],
-          "hooks": []
-        }
-      ]
-    },
-    {
-      "method": "get",
-      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments",
-      "markers": {},
-      "steps": [
-        {
-          "i": 0,
-          "step": "Publications_Tag",
-          "origin": "Publications",
-          "via": "class-before",
-          "parent": -1,
-          "kind": "meta",
-          "parameters": [],
-          "creates": [
-            "Publications"
-          ],
-          "hooks": []
-        },
-        {
-          "i": 1,
-          "step": "Attachments_Tag",
-          "origin": "Attachments",
-          "via": "class-before",
-          "parent": -1,
-          "kind": "meta",
-          "parameters": [],
-          "creates": [
-            "Attachments"
           ],
           "hooks": []
         },
@@ -1395,7 +1492,7 @@
         {
           "i": 6,
           "step": "PublicationsData_ById",
-          "origin": "AttachmentsData_OfPublication",
+          "origin": "Publication_Index",
           "via": "before",
           "parent": 8,
           "kind": "step",
@@ -1430,10 +1527,201 @@
         },
         {
           "i": 8,
+          "step": "Publication_Index",
+          "origin": "Publication_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Publication"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationsData_Value",
+          "origin": "Publication_Index",
+          "via": "next",
+          "viaGroup": "Publication_Index",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 3,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 4,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 7,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
           "step": "AttachmentsData_OfPublication",
           "origin": "Attachments_Index",
           "via": "before",
-          "parent": 10,
+          "parent": 11,
           "kind": "step",
           "parameters": [
             {
@@ -1451,11 +1739,11 @@
           "hooks": []
         },
         {
-          "i": 9,
+          "i": 10,
           "step": "AttachmentsData_Query",
           "origin": "Attachments_Index",
           "via": "before",
-          "parent": 10,
+          "parent": 11,
           "kind": "collector",
           "parameters": [
             {
@@ -1467,7 +1755,7 @@
           "hooks": []
         },
         {
-          "i": 10,
+          "i": 11,
           "step": "Attachments_Index",
           "origin": "Attachments_Index",
           "via": "endpoint",
@@ -1478,11 +1766,11 @@
           "hooks": []
         },
         {
-          "i": 11,
+          "i": 12,
           "step": "QueryStringPager_Query",
           "origin": "AttachmentsData_List",
           "via": "before",
-          "parent": 12,
+          "parent": 13,
           "kind": "input",
           "parameters": [
             {
@@ -1504,12 +1792,12 @@
           "hooks": []
         },
         {
-          "i": 12,
+          "i": 13,
           "step": "AttachmentsData_List",
           "origin": "Attachments_Index",
           "via": "next",
           "viaGroup": "Attachments_Index",
-          "parent": 10,
+          "parent": 11,
           "kind": "step",
           "parameters": [
             {
@@ -1528,11 +1816,35 @@
     },
     {
       "method": "get",
-      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/total",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/id-:attachmentId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {},
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Publications_Tag",
           "origin": "Publications",
           "via": "class-before",
@@ -1545,7 +1857,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Attachments_Tag",
           "origin": "Attachments",
           "via": "class-before",
@@ -1558,11 +1870,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "PublicationID_PathID",
           "origin": "PublicationsData_ById",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -1571,11 +1883,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "PublicationID_PathValue",
           "origin": "PublicationID_PathID",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -1591,11 +1903,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "PublicationID_Assign",
           "origin": "PublicationID_PathValue",
           "via": "after",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -1607,11 +1919,11 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "PublicationsData_Query",
           "origin": "PublicationsData_ById",
           "via": "before",
-          "parent": 6,
+          "parent": 7,
           "kind": "collector",
           "parameters": [
             {
@@ -1626,11 +1938,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "PublicationsData_ById",
           "origin": "AttachmentsData_OfPublication",
           "via": "before",
-          "parent": 8,
+          "parent": 9,
           "kind": "step",
           "parameters": [
             {
@@ -1646,11 +1958,11 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "PublicationsData_Define",
           "origin": "PublicationsData_ById",
           "via": "after",
-          "parent": 6,
+          "parent": 7,
           "kind": "step",
           "parameters": [
             {
@@ -1662,11 +1974,11 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "AttachmentsData_OfPublication",
-          "origin": "Attachments_Total",
+          "origin": "Attachment_Index",
           "via": "before",
-          "parent": 10,
+          "parent": 16,
           "kind": "step",
           "parameters": [
             {
@@ -1684,11 +1996,60 @@
           "hooks": []
         },
         {
-          "i": 9,
-          "step": "AttachmentsData_Query",
-          "origin": "Attachments_Total",
+          "i": 10,
+          "step": "AttachmentID_PathID",
+          "origin": "AttachmentsData_ById",
           "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "AttachmentID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "AttachmentID_PathValue",
+          "origin": "AttachmentID_PathID",
+          "via": "after",
           "parent": 10,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "AttachmentID_Assign",
+          "origin": "AttachmentID_PathValue",
+          "via": "after",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "AttachmentsData_Query",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 14,
           "kind": "collector",
           "parameters": [
             {
@@ -1700,7 +2061,272 @@
           "hooks": []
         },
         {
+          "i": 14,
+          "step": "AttachmentsData_ById",
+          "origin": "Attachment_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentsData_Define",
+          "origin": "AttachmentsData_ById",
+          "via": "after",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "Attachment_Index",
+          "origin": "Attachment_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Attachment"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "AttachmentsData_Value",
+          "origin": "Attachment_Index",
+          "via": "next",
+          "viaGroup": "Attachment_Index",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/total",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 3,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 4,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 7,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachments_Total",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
           "i": 10,
+          "step": "AttachmentsData_Query",
+          "origin": "Attachments_Total",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
           "step": "Attachments_Total",
           "origin": "Attachments_Total",
           "via": "endpoint",
@@ -1711,12 +2337,12 @@
           "hooks": []
         },
         {
-          "i": 11,
+          "i": 12,
           "step": "AttachmentsData_Count",
           "origin": "Attachments_Total",
           "via": "next",
           "viaGroup": "Attachments_Total",
-          "parent": 10,
+          "parent": 11,
           "kind": "step",
           "parameters": [
             {
@@ -1736,6 +2362,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Publications_Tag",
           "origin": "Publications",
           "via": "class-before",
@@ -1748,11 +2398,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "PublicationsFilter_Query",
           "origin": "PublicationsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "input",
           "parameters": [
             {
@@ -1775,11 +2425,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "PublicationsData_Query",
           "origin": "PublicationsFilter_Apply",
           "via": "before",
-          "parent": 3,
+          "parent": 4,
           "kind": "collector",
           "parameters": [
             {
@@ -1794,11 +2444,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "PublicationsFilter_Apply",
           "origin": "Publications_Total",
           "via": "before",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -1814,7 +2464,7 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "Publications_Total",
           "origin": "Publications_Total",
           "via": "endpoint",
@@ -1825,12 +2475,12 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "PublicationsData_Count",
           "origin": "Publications_Total",
           "via": "next",
           "viaGroup": "Publications_Total",
-          "parent": 4,
+          "parent": 5,
           "kind": "step",
           "parameters": [
             {
@@ -1850,10 +2500,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "ModuleRoot_JSONDocs",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -1870,7 +2544,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ModuleRoot_JSONDocs",
           "origin": "ModuleRoot_JSONDocs",
           "via": "endpoint",
@@ -1898,10 +2572,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "ModuleRoot_Swagger",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -1918,7 +2616,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ModuleRoot_Swagger",
           "origin": "ModuleRoot_Swagger",
           "via": "endpoint",
@@ -1945,6 +2643,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "VisualizerController",
           "via": "class-before",
@@ -1965,7 +2687,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "VisualizerController_Page",
           "origin": "VisualizerController_Page",
           "via": "endpoint",
@@ -1993,6 +2715,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "VisualizerController",
           "via": "class-before",
@@ -2013,7 +2759,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "VisualizerController_Data",
           "origin": "VisualizerController_Data",
           "via": "endpoint",
@@ -2038,10 +2784,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Mcp_CheckOrigin",
           "origin": "Mcp_Handle",
           "via": "before",
-          "parent": 2,
+          "parent": 3,
           "kind": "step",
           "parameters": [
             {
@@ -2054,11 +2824,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "Mcp_Enter",
           "origin": "Mcp_Handle",
           "via": "before",
-          "parent": 2,
+          "parent": 3,
           "kind": "step",
           "parameters": [
             {
@@ -2073,7 +2843,7 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "Mcp_Handle",
           "origin": "Mcp_Handle",
           "via": "endpoint",

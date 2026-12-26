@@ -39,7 +39,7 @@ export class PublicationsFilter extends QueryStringBuilder(PublicationsFilterDTO
   @Middleware()
   @Before(PublicationsFilter.Query, PublicationsData.Query)
   static async Apply(@This() { query }: PublicationsFilter, @This(PublicationsData) data: PublicationsData) {
-    data.filter(query, { title: query.title && contains(query.title) });
+    data.filter(query, { title: contains(query.title) });
   }
 }
 

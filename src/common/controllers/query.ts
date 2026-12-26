@@ -1,14 +1,27 @@
 import { QueryStringBuilder, TransformToArray } from "@aom-js/api";
 import { Controller } from "@aom-js/router";
 import { ComponentSchema, PropertySchema } from "@aom-js/schemer";
-import { IsUUID } from "class-validator";
+import { IsInt, IsUUID } from "class-validator";
 
 @ComponentSchema({ description: "Страница списка" })
 export class PagerDTO {
-  @PropertySchema.Number({ minValue: 1, maxValue: 1000, isOptional: true, default: 100, description: "Сколько строк" })
+  @PropertySchema.Number({
+    minValue: 1,
+    maxValue: 1000,
+    isOptional: true,
+    default: 100,
+    description: "Сколько строк",
+    decorators: [IsInt()],
+  })
   limit = 100;
 
-  @PropertySchema.Number({ minValue: 0, isOptional: true, default: 0, description: "Сколько строк пропустить" })
+  @PropertySchema.Number({
+    minValue: 0,
+    isOptional: true,
+    default: 0,
+    description: "Сколько строк пропустить",
+    decorators: [IsInt()],
+  })
   offset = 0;
 }
 

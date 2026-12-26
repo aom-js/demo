@@ -33,6 +33,6 @@ export class ReferencesBase {
   @Middleware()
   @Before(ReferencesBase.Setup, ReferencesFilter.Query)
   static async Filter(@This() { data }: ReferencesBase, @This(ReferencesFilter) { query }: ReferencesFilter) {
-    data.filter(query, { name: query.name && contains(query.name) });
+    data.filter(query, { name: contains(query.name) });
   }
 }

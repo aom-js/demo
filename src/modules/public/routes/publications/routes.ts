@@ -11,11 +11,21 @@ import {
   Title,
   UseTag,
 } from "@aom-js/router";
-import { AttachmentsData, PublicationID, PublicationsData, PublicationsFilter } from "./init/data";
+import { AttachmentID, AttachmentsData, PublicationID, PublicationsData, PublicationsFilter } from "./init/data";
+
+@Controller()
+export class Attachment {
+  @Get("/")
+  @Title("Вложение")
+  @Before(AttachmentsData.OfPublication, AttachmentsData.ById)
+  @Next(AttachmentsData.Value)
+  static async Index() {}
+}
 
 @Controller()
 @Title("Вложения")
 @Before(Attachments.Tag)
+@Bridge(`/id-${AttachmentID}`, Attachment)
 export class Attachments {
   @Middleware()
   @UseTag(Attachments)

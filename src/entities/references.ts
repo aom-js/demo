@@ -1,6 +1,7 @@
 import { ComponentSchema, PropertySchema } from "@aom-js/schemer";
 import { Collection, t } from "@mikro-orm/core";
 import { Entity, ManyToMany, Property } from "@mikro-orm/decorators/legacy";
+import { IsInt } from "class-validator";
 import { DefaultEntity, EnabledEntity } from "@/common/entities";
 
 @Entity()
@@ -60,7 +61,13 @@ export class Currencies extends DefaultEntity {
   @Property({ type: t.text })
   isoName: string;
 
-  @PropertySchema.Number({ description: "Цифровой код ISO 4217", minValue: 1, maxValue: 999, examples: [643] })
+  @PropertySchema.Number({
+    description: "Цифровой код ISO 4217",
+    minValue: 1,
+    maxValue: 999,
+    examples: [643],
+    decorators: [IsInt()],
+  })
   @Property({ type: t.integer })
   isoCode: number;
 }

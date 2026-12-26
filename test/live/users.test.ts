@@ -87,6 +87,8 @@ describe("логины", () => {
     const value = `Anna.${crypto.randomUUID().slice(0, 8)}@Example.com`;
     const login = await call(UserLogins.Add, { params, body: { type: "email", value, enabled: true } });
     expect(login.value).toBe(value.toLowerCase());
+    const list = await call(UserLogins.Index, { params });
+    expect((await call(UserLogins.Total, { params })).value).toBe(list.length);
     await expect(
       call(UserLogins.Add, { params: { userId: g.ids.ivan }, body: { type: "email", value, enabled: true } }),
     ).rejects.toMatchObject({ status: 409 });

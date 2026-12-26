@@ -1,6 +1,7 @@
-import { BodyBuilder, ConflictResponse, UUIDParam, WrongDataResponse } from "@aom-js/api";
+import { ConflictResponse, UUIDParam, WrongDataResponse } from "@aom-js/api";
 import { Before, Controller, Middleware, Responses, This } from "@aom-js/router";
 import { UniqueConstraintViolationException } from "@mikro-orm/postgresql";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { normalizeLogin } from "@/common/functions/logins";
 import type { LoginTypes } from "@/common/types";

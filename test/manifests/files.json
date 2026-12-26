@@ -8,6 +8,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "ModuleRoot_Index",
           "origin": "ModuleRoot_Index",
           "via": "endpoint",
@@ -35,6 +59,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -47,11 +95,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -60,11 +108,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -80,11 +128,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -96,11 +144,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -115,7 +163,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -135,11 +183,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -151,7 +199,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "File_Index",
           "origin": "File_Index",
           "via": "endpoint",
@@ -164,12 +212,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "FilesData_Value",
           "origin": "File_Index",
           "via": "next",
           "viaGroup": "File_Index",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -189,6 +237,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -201,11 +273,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -214,11 +286,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -234,11 +306,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -250,11 +322,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -269,7 +341,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -289,11 +361,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -305,11 +377,11 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "CropQuery_Query",
           "origin": "File_Crop",
           "via": "before",
-          "parent": 8,
+          "parent": 9,
           "kind": "input",
           "parameters": [
             {
@@ -331,7 +403,7 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "File_Crop",
           "origin": "File_Crop",
           "via": "endpoint",
@@ -353,12 +425,12 @@
           "hooks": []
         },
         {
-          "i": 9,
+          "i": 10,
           "step": "FilesData_Inline",
           "origin": "File_Crop",
           "via": "next",
           "viaGroup": "File_Crop",
-          "parent": 8,
+          "parent": 9,
           "kind": "step",
           "parameters": [
             {
@@ -381,6 +453,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -393,11 +489,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -406,11 +502,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -426,11 +522,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -442,11 +538,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -461,7 +557,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -481,11 +577,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -497,7 +593,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "File_Download",
           "origin": "File_Download",
           "via": "endpoint",
@@ -510,12 +606,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "FilesData_Attachment",
           "origin": "File_Download",
           "via": "next",
           "viaGroup": "File_Download",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -538,6 +634,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -550,11 +670,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -563,11 +683,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -583,11 +703,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -599,11 +719,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -618,7 +738,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -638,11 +758,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -654,7 +774,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "File_Jpg",
           "origin": "File_Jpg",
           "via": "endpoint",
@@ -672,12 +792,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "FilesData_Inline",
           "origin": "File_Jpg",
           "via": "next",
           "viaGroup": "File_Jpg",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -700,6 +820,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -712,11 +856,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -725,11 +869,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -745,11 +889,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -761,11 +905,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -780,7 +924,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -800,11 +944,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -816,7 +960,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "File_Preview",
           "origin": "File_Preview",
           "via": "endpoint",
@@ -834,12 +978,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "FilesData_Inline",
           "origin": "File_Preview",
           "via": "next",
           "viaGroup": "File_Preview",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -862,6 +1006,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -874,11 +1042,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "FileID_PathID",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "input",
           "parameters": [],
           "creates": [
@@ -887,11 +1055,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "FileID_PathValue",
           "origin": "FileID_PathID",
           "via": "after",
-          "parent": 1,
+          "parent": 2,
           "kind": "input",
           "parameters": [
             {
@@ -907,11 +1075,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "FileID_Assign",
           "origin": "FileID_PathValue",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "input",
           "parameters": [
             {
@@ -923,11 +1091,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "FilesData_Query",
           "origin": "FilesData_ById",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "collector",
           "parameters": [
             {
@@ -942,7 +1110,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "FilesData_ById",
           "origin": "File",
           "via": "class-before",
@@ -962,11 +1130,11 @@
           "hooks": []
         },
         {
-          "i": 6,
+          "i": 7,
           "step": "FilesData_Define",
           "origin": "FilesData_ById",
           "via": "after",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -978,7 +1146,7 @@
           "hooks": []
         },
         {
-          "i": 7,
+          "i": 8,
           "step": "File_Stream",
           "origin": "File_Stream",
           "via": "endpoint",
@@ -991,12 +1159,12 @@
           "hooks": []
         },
         {
-          "i": 8,
+          "i": 9,
           "step": "FilesData_Inline",
           "origin": "File_Stream",
           "via": "next",
           "viaGroup": "File_Stream",
-          "parent": 7,
+          "parent": 8,
           "kind": "step",
           "parameters": [
             {
@@ -1019,10 +1187,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "ModuleRoot_JSONDocs",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -1039,7 +1231,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ModuleRoot_JSONDocs",
           "origin": "ModuleRoot_JSONDocs",
           "via": "endpoint",
@@ -1067,10 +1259,34 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "ModuleRoot_Swagger",
           "via": "before",
-          "parent": 1,
+          "parent": 2,
           "kind": "step",
           "parameters": [
             {
@@ -1087,7 +1303,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "ModuleRoot_Swagger",
           "origin": "ModuleRoot_Swagger",
           "via": "endpoint",
@@ -1114,6 +1330,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "VisualizerController",
           "via": "class-before",
@@ -1134,7 +1374,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "VisualizerController_Page",
           "origin": "VisualizerController_Page",
           "via": "endpoint",
@@ -1162,6 +1402,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "AuthBasic_Required",
           "origin": "VisualizerController",
           "via": "class-before",
@@ -1182,7 +1446,7 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "VisualizerController_Data",
           "origin": "VisualizerController_Data",
           "via": "endpoint",
@@ -1207,6 +1471,30 @@
       "steps": [
         {
           "i": 0,
+          "step": "Logger_Init",
+          "origin": "Index",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "this",
+              "subject": "Logger"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Logger"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
           "step": "Files_Tag",
           "origin": "Files",
           "via": "class-before",
@@ -1219,11 +1507,11 @@
           "hooks": []
         },
         {
-          "i": 1,
+          "i": 2,
           "step": "AuthHeaderToken_Required",
           "origin": "CurrentUser_Required",
           "via": "before",
-          "parent": 2,
+          "parent": 3,
           "kind": "step",
           "parameters": [
             {
@@ -1241,11 +1529,11 @@
           "hooks": []
         },
         {
-          "i": 2,
+          "i": 3,
           "step": "CurrentUser_Required",
           "origin": "Files_Add",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [],
           "creates": [
@@ -1255,11 +1543,11 @@
           "hooks": []
         },
         {
-          "i": 3,
+          "i": 4,
           "step": "CurrentUser_Define",
           "origin": "CurrentUser_Required",
           "via": "after",
-          "parent": 2,
+          "parent": 3,
           "kind": "step",
           "parameters": [
             {
@@ -1275,11 +1563,11 @@
           "hooks": []
         },
         {
-          "i": 4,
+          "i": 5,
           "step": "Upload_Read",
           "origin": "Files_Add",
           "via": "before",
-          "parent": 5,
+          "parent": 6,
           "kind": "step",
           "parameters": [
             {
@@ -1296,7 +1584,7 @@
           "hooks": []
         },
         {
-          "i": 5,
+          "i": 6,
           "step": "Files_Add",
           "origin": "Files_Add",
           "via": "endpoint",

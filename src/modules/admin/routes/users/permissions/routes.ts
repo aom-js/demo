@@ -1,4 +1,4 @@
-import { BodyBuilder, responseJsonSchema, WrongDataResponse } from "@aom-js/api";
+import { responseJsonSchema, WrongDataResponse } from "@aom-js/api";
 import {
   Before,
   Controller,
@@ -13,6 +13,7 @@ import {
   UseTag,
 } from "@aom-js/router";
 import { pick, uniq } from "es-toolkit";
+import { BodyBuilder } from "@/common/controllers/body";
 import { AccessController } from "@/common/controllers/access";
 import { checkReferences } from "@/common/functions/references";
 import { Permissions } from "@/common/types";

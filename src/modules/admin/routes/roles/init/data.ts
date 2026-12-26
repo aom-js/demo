@@ -1,5 +1,6 @@
-import { BodyBuilder, QueryStringBuilder, UUIDParam } from "@aom-js/api";
+import { QueryStringBuilder, UUIDParam } from "@aom-js/api";
 import { Before, Controller, Middleware, This } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { contains } from "@/common/functions/ilike";
 import { Roles } from "@/entities";
@@ -22,6 +23,6 @@ export class RolesFilter extends QueryStringBuilder(RolesFilterDTO) {
   @Middleware()
   @Before(RolesFilter.Query, RolesData.Query)
   static async Apply(@This() { query }: RolesFilter, @This(RolesData) data: RolesData) {
-    data.filter(query, { name: query.name && contains(query.name), enabled: query.enabled });
+    data.filter(query, { name: contains(query.name), enabled: query.enabled });
   }
 }

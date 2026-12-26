@@ -49,8 +49,9 @@ export class BrandPatchDTO extends PartialType(BrandBodyDTO) {}
 **4. Данные** — `brands/init/data.ts`:
 
 ```ts
-import { BodyBuilder, UUIDParam } from "@aom-js/api";
+import { UUIDParam } from "@aom-js/api";
 import { Controller } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { Brands } from "@/entities";
 import { BrandBodyDTO, BrandPatchDTO } from "./schemas";
@@ -225,14 +226,14 @@ bun run test:live
 2. Имя поля — в `PickType` тела запроса, если его можно менять.
 3. `bun run migrations:create`, затем `bun run migrations:apply`.
 
-В ответах поле появится само.
+В ответах поле появится само — кроме разделов, где ответ описан отдельным классом: публикации в `src/modules/public/` и автор публикации в админке.
 
 ## Добавить отбор
 
 1. Поле в классе отбора раздела — например, `ItemsFilterDTO` в `src/modules/admin/routes/items/init/schemas.ts`. Всегда `isOptional: true`.
-2. Условие в шаге `Apply` рядом: второй аргумент `data.filter` — условия MikroORM. Незаданное поле пропускается само.
+2. Условие в шаге `Apply` рядом: второй аргумент `data.filter` — условия MikroORM. Незаданное поле пропускается само; пустая строка — нет, поэтому для точного совпадения пишите `query.code || undefined`.
 
-Поиск по части текста — `contains(value)` из `src/common/functions/ilike.ts`: он не даёт знакам `%` и `_` стать подстановками. Список и число строк берут одни и те же условия, поэтому править их отдельно не нужно.
+Поиск по части текста — `contains(value)` из `src/common/functions/ilike.ts`: он не даёт знакам `%` и `_` стать подстановками, а пустую строку считает отсутствием отбора. Список и число строк берут одни и те же условия, поэтому править их отдельно не нужно.
 
 ## Открыть раздел посетителям
 

@@ -12,15 +12,21 @@ export type Publication = { topic: string; data: any };
 /** что ушло в шину за тест, пока она заменена заглушкой */
 export const publications: Publication[] = [];
 
+/** с какими настройками открывали соединение с NATS */
+export const connections: object[] = [];
+
 if (process.env.AOM_TEST_NATS !== "1") {
   mock.module("@nats-io/transport-node", () => ({
-    connect: async () => ({
-      publish(topic: string, data: string) {
-        publications.push({ topic, data: JSON.parse(data) });
-      },
-      subscribe() {},
-      drain: async () => {},
-    }),
+    connect: async (options: object) => {
+      connections.push(options);
+      return {
+        publish(topic: string, data: string) {
+          publications.push({ topic, data: JSON.parse(data) });
+        },
+        subscribe() {},
+        drain: async () => {},
+      };
+    },
   }));
 }
 

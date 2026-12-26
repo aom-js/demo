@@ -1,5 +1,6 @@
-import { BodyBuilder, UUIDParam } from "@aom-js/api";
+import { UUIDParam } from "@aom-js/api";
 import { Controller } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { Currencies } from "@/entities";
 import { CurrencyBodyDTO, CurrencyPatchDTO } from "./schemas";

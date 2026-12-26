@@ -1,5 +1,5 @@
-import { BodyBuilder } from "@aom-js/api";
 import { Controller } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { ConfirmCodeDTO, LoginDTO, RequestCodeDTO } from "./schemas";
 
 @Controller()

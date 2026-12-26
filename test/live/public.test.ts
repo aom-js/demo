@@ -1,9 +1,11 @@
 /** Открытое API: видно ровно то, что должно быть видно по описанию мира, — списком, карточкой и числом. */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { db } from "@/config/db";
+import { PublicationsAttachments } from "@/entities";
 import { router } from "@/modules/public/router";
 import { Categories, Category } from "@/modules/public/routes/items/categories/routes";
 import { Item, Items } from "@/modules/public/routes/items/routes";
-import { Attachments, Publication, Publications } from "@/modules/public/routes/publications/routes";
+import { Attachment, Attachments, Publication, Publications } from "@/modules/public/routes/publications/routes";
 import { materialize, type Graph } from "~test/fixtures/materialize";
 import {
   ANONYMOUS,
@@ -76,6 +78,27 @@ test("вложения: только видимые товары и включё
   expect(names(await call(Attachments.Index, { params }))).toEqual(expected);
   expect((await call(Attachments.Total, { params })).value).toBe(expected.length);
   await expect(call(Attachments.Index, { params: { publicationId: g.ids.draft } })).rejects.toMatchObject({ status: 404 });
+});
+
+test("карточка вложения открывается, только если вложение видно", async () => {
+  const publicationId = g.ids.full;
+  const rows = await db.em.fork().find(PublicationsAttachments, { publication: publicationId });
+  const shown = (await call(Attachments.Index, { params: { publicationId } })).map(({ id }: any) => id);
+  expect(rows.length).toBeGreaterThan(shown.length);
+  for (const { id } of rows) {
+    const card = call(Attachment.Index, { params: { publicationId, attachmentId: id } });
+    if (shown.includes(id)) expect(await card).toMatchObject({ id });
+    else await expect(card).rejects.toMatchObject({ status: 404 });
+  }
+});
+
+test("пустая строка поиска — это «без отбора», а не пустой каталог", async () => {
+  for (const [List, field] of [[Items, "name"], [Categories, "name"], [Publications, "title"]] as const) {
+    const id = Object.values(g.ids);
+    const all = await call(List.Index, { query: { ...page, id } });
+    expect(all.length).toBeGreaterThan(0);
+    expect(await call(List.Index, { query: { ...page, id, [field]: "" } })).toEqual(all);
+  }
 });
 
 test("об авторе открытое API не говорит ничего", async () => {

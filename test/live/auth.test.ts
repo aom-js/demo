@@ -209,7 +209,7 @@ describe("частота", () => {
     const headers: Record<string, string> = {};
     const ctx = {
       req: { socket: { remoteAddress: "203.0.113.7" } },
-      res: { setHeader: (name: string, value: string) => void (headers[name] = value) },
+      res: { on() {}, setHeader: (name: string, value: string) => void (headers[name] = value) },
     };
     const attempt = (i: number) =>
       call(Auth.Login, { login: `nobody-${i}`, password: "x" }, { ctx }).catch((e) => e.status);

@@ -12,7 +12,7 @@ export function nextAddress(): string {
 export function context(values: Partial<HttpContextValues> = {}): HttpContextValues {
   const { headers = {} } = values;
   return {
-    ctx: { req: { headers, socket: { remoteAddress: nextAddress() } }, res: { setHeader() {} } },
+    ctx: { req: { headers, socket: { remoteAddress: nextAddress() } }, res: { setHeader() {}, on() {} } },
     req: {},
     res: {},
     body: {},

@@ -1,5 +1,6 @@
-import { BodyBuilder, QueryStringBuilder, UUIDParam } from "@aom-js/api";
+import { QueryStringBuilder, UUIDParam } from "@aom-js/api";
 import { Before, Controller, Middleware, This } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { Marketplaces } from "@/entities";
 import { MarketplaceBodyDTO, MarketplacePatchDTO, MarketplacesFilterDTO } from "./schemas";

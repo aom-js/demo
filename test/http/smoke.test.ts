@@ -8,6 +8,7 @@ import { startService, type Service } from "~test/helpers/service";
 const PHONE = "+79990003344";
 const { AUTH_API_HOST, ADMIN_API_HOST, PUBLIC_API_HOST } = process.env;
 const services: Service[] = [];
+let admin: Service;
 let worker: Service;
 let g: Graph;
 
@@ -20,6 +21,7 @@ beforeAll(async () => {
     }),
   );
   for (const name of ["auth", "admin", "public"]) services.push(await startService(name));
+  admin = services[1];
   services.push((worker = await startService("worker")));
 }, 40_000);
 afterAll(async () => {
@@ -54,6 +56,15 @@ test("код из сообщения → токен → товар → ката�
 
   const shown = await fetch(`${PUBLIC_API_HOST}/api/items/id-${added.body.id}`);
   expect(await shown.json()).toMatchObject({ name, prices: [{ value: 100.5 }] });
+
+  const journal = () => admin.log().split("\n").filter((line) => line.includes('"path":"/api/items"'));
+  // запись делается, когда ответ уже ушёл
+  for (let n = 0; n < 100 && journal().length < 2; n++) await Bun.sleep(20);
+  expect(journal().map((line) => JSON.parse(line))).toMatchObject([
+    { method: "post", path: "/api/items", status: 401 },
+    { method: "post", path: "/api/items", status: 200, ms: expect.any(Number) },
+  ]);
+  expect(admin.log()).not.toContain(login.body.accessToken);
 
   const tools = await post(
     `${PUBLIC_API_HOST}/api/mcp`,

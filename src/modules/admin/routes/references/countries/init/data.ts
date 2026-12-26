@@ -1,5 +1,6 @@
-import { BodyBuilder, QueryStringBuilder, UUIDParam } from "@aom-js/api";
+import { QueryStringBuilder, UUIDParam } from "@aom-js/api";
 import { Before, Controller, Middleware, This } from "@aom-js/router";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { checkReferences } from "@/common/functions/references";
 import { Countries, Marketplaces } from "@/entities";
@@ -29,6 +30,6 @@ export class CountriesFilter extends QueryStringBuilder(CountriesFilterDTO) {
   @Middleware()
   @Before(CountriesFilter.Query)
   static async Apply(@This() { query }: CountriesFilter, @This(CountriesData) data: CountriesData) {
-    data.filter({}, { ...query });
+    data.filter({}, { ...query, code: query.code || undefined });
   }
 }

@@ -146,7 +146,7 @@ export function EntityData<T extends typeof DefaultEntity>(
     static async Saved(@This() self: Data) {
       return self.db.em
         .fork()
-        .findOneOrFail(Entity, { id: self.value.id } as never, { populate: populate as never });
+        .findOneOrFail(Entity, { id: self.value.id } as never, { ...self.options, populate: populate as never });
     }
   }
 

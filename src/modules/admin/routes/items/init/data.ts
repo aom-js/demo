@@ -1,6 +1,7 @@
-import { BodyBuilder, QueryStringBuilder, UUIDParam } from "@aom-js/api";
+import { QueryStringBuilder, UUIDParam } from "@aom-js/api";
 import { Before, Controller, Middleware, This } from "@aom-js/router";
 import { LockMode } from "@mikro-orm/postgresql";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { contains } from "@/common/functions/ilike";
 import { checkReference, checkReferences } from "@/common/functions/references";
@@ -45,6 +46,6 @@ export class ItemsFilter extends QueryStringBuilder(ItemsFilterDTO) {
   @Before(ItemsFilter.Query, ItemsData.Query)
   static async Apply(@This() { query }: ItemsFilter, @This(ItemsData) data: ItemsData) {
     const { name, categoryId, enabled } = query;
-    data.filter(query, { name: name && contains(name), category: categoryId && { $in: categoryId }, enabled });
+    data.filter(query, { name: contains(name), category: categoryId && { $in: categoryId }, enabled });
   }
 }

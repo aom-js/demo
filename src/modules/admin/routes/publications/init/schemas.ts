@@ -1,7 +1,7 @@
-import { ComponentSchema, PartialType, PickType, PropertySchema } from "@aom-js/schemer";
+import { ComponentSchema, OmitType, PartialType, PickType, PropertySchema } from "@aom-js/schemer";
 import { IsUUID } from "class-validator";
 import { IDFilterDTO } from "@/common/controllers/query";
-import { Publications } from "@/entities";
+import { Publications, UserProfile, Users } from "@/entities";
 import { AttachmentDTO } from "../attachments/init/schemas";
 
 @ComponentSchema({ description: "Публикация" })
@@ -25,6 +25,21 @@ export class PublicationSetDTO {
 
   @PropertySchema.Type({ value: () => AttachmentDTO, isArray: true, description: "Новый набор вложений целиком" })
   attachments: AttachmentDTO[];
+}
+
+@ComponentSchema({ description: "Имя автора" })
+export class AuthorNameView extends PickType(UserProfile, ["name", "surname"]) {}
+
+@ComponentSchema({ description: "Автор" })
+export class AuthorView extends PickType(Users, ["id", "ident"]) {
+  @PropertySchema.Type({ value: () => AuthorNameView, description: "Имя", nullable: true })
+  profile?: AuthorNameView | null;
+}
+
+@ComponentSchema({ description: "Публикация" })
+export class PublicationView extends OmitType(Publications, ["user"]) {
+  @PropertySchema.Type({ value: () => AuthorView, description: "Автор" })
+  user: AuthorView;
 }
 
 @ComponentSchema({ description: "Отбор публикаций" })

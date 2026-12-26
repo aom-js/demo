@@ -34,6 +34,7 @@ static async Patch(@This(ItemsData) data: ItemsData, @This(ItemPatchBody) { body
 
 | Шаг | Что делает | Если не так |
 |---|---|---|
+| `Logger_Init` | запоминает время: строка в журнал пишется вместе с ответом | |
 | `AuthHeaderToken_Required` | читает заголовок `Authorization` | 401 |
 | `CurrentUser_Required`, `CurrentUser_Define` | находит токен, логин и пользователя | 401 |
 | `CurrentStaff_Required` | загружает роли и открывает их точки доступа | 403 |

@@ -22,6 +22,6 @@ export class ItemsFilter extends QueryStringBuilder(ItemsFilterDTO) {
   @Before(ItemsFilter.Query, ItemsData.Query)
   static async Apply(@This() { query }: ItemsFilter, @This(ItemsData) data: ItemsData) {
     const { name, categoryId } = query;
-    data.filter(query, { name: name && contains(name), category: categoryId && { $in: categoryId } });
+    data.filter(query, { name: contains(name), category: categoryId && { $in: categoryId } });
   }
 }

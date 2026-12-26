@@ -1,6 +1,7 @@
-import { BodyBuilder, UUIDParam } from "@aom-js/api";
+import { UUIDParam } from "@aom-js/api";
 import { Before, Controller, Middleware, This } from "@aom-js/router";
 import type { EntityManager } from "@mikro-orm/postgresql";
+import { BodyBuilder } from "@/common/controllers/body";
 import { EntityData } from "@/common/controllers/entity";
 import { checkReferences } from "@/common/functions/references";
 import { AttachmentTypes } from "@/common/types";
