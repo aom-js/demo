@@ -1,4 +1,4 @@
-import { NotFoundResponse, NumberResponse, type UUIDParam } from "@aom-js/api";
+import { NotFoundResponse, NumberResponse, responseJsonSchema, type UUIDParam } from "@aom-js/api";
 import {
   After,
   AomCursorKind,
@@ -32,11 +32,13 @@ import { DBData } from "./db-data";
  * @param Entity - сущность
  * @param ID - параметр адреса с её `id`
  * @param populate - связи, которые загружаются вместе со строкой и попадают в ответ
+ * @param View - описание ответа, если он беднее сущности
  */
 export function EntityData<T extends typeof DefaultEntity>(
   Entity: T,
   ID: ReturnType<typeof UUIDParam>,
   populate: string[] = [],
+  View: new () => object = Entity,
 ) {
   type Row = InstanceType<T>;
 
@@ -47,6 +49,9 @@ export function EntityData<T extends typeof DefaultEntity>(
 
     /** порядок списка: сначала новые */
     order: object = { id: "desc" };
+
+    /** прочие настройки выборки MikroORM: что не загружать, как отбирать связанные строки */
+    options: object = {};
 
     value: Row;
 
@@ -66,6 +71,7 @@ export function EntityData<T extends typeof DefaultEntity>(
 
     find(page: { limit?: number; offset?: number } = {}): Promise<Row[]> {
       return this.db.em.find(Entity, this.query, {
+        ...this.options,
         ...page,
         orderBy: this.order,
         populate: populate as never,
@@ -115,7 +121,7 @@ export function EntityData<T extends typeof DefaultEntity>(
     /** ответ: страница списка */
     @Nextpoint()
     @Before(QueryStringPager.Query)
-    @Responses(Entity.JSONSchema([]))
+    @Responses(responseJsonSchema(View, []))
     static async List(@This() self: Data, @This(QueryStringPager) { query }: QueryStringPager) {
       return self.find(query);
     }
@@ -129,14 +135,14 @@ export function EntityData<T extends typeof DefaultEntity>(
 
     /** ответ: загруженная строка */
     @Nextpoint()
-    @Responses(Entity.JSONSchema())
+    @Responses(responseJsonSchema(View))
     static async Value(@This() self: Data) {
       return self.value;
     }
 
     /** ответ после записи: строка читается заново, вместе со связями */
     @Nextpoint()
-    @Responses(Entity.JSONSchema())
+    @Responses(responseJsonSchema(View))
     static async Saved(@This() self: Data) {
       return self.db.em
         .fork()

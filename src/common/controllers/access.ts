@@ -1,8 +1,9 @@
 import { AccessDenyResponse, AomAccessCore, AomAccessMarkerElement, BaseAccessController } from "@aom-js/api";
-import { Before, Controller, Middleware, Responses, This } from "@aom-js/router";
+import { type AomRoute, Before, Controller, Middleware, Responses, This } from "@aom-js/router";
 import { ComponentSchema, PropertySchema } from "@aom-js/schemer";
 import { Permissions } from "@/common/types";
 import { messages } from "@/constants";
+import type { Users } from "@/entities";
 import { CurrentUser } from "./current-user";
 
 @ComponentSchema({ description: "Что нужно, чтобы вызвать маршрут" })
@@ -29,6 +30,20 @@ export class AccessController extends BaseAccessController {
 
   moduleIdent = "admin";
 
+  /** права сотрудника: всё — суперадминистратору, остальным — точки их включённых ролей */
+  async openFor(user: Users) {
+    this.enabled = true;
+    if (user.isSuperAdmin) return this.allow(Object.values(Permissions), [], true);
+    const roles = await user.roles.matching({ where: { enabled: true, deletedAt: null } });
+    if (!roles.length) throw new AccessDenyResponse(messages.ERROR_NOT_STAFF);
+    this.allow([Permissions.CONTENT], roles.flatMap(({ points }) => points));
+  }
+
+  /** пройдёт ли запрос проверки маршрута — без самого запроса */
+  allows({ markers: { access } }: AomRoute): boolean {
+    return !access || access.accessPoints.every(({ ident }: AccessMarker["accessPoints"][number]) => this.checkAccessPoint(ident, access));
+  }
+
   /** открывает перечисленные точки (`Items_Add`) для действующих типов прав */
   allow(types: Permissions[], points: string[], fullAccess = false) {
     const elements = points.map((ident) => ({ ident }));
@@ -42,15 +57,12 @@ export class AccessController extends BaseAccessController {
 @Controller()
 export class CurrentStaff {
   @Middleware()
-  @Before(AccessController.Init, CurrentUser.Required)
+  @Before(CurrentUser.Required)
   @Responses(AccessDenyResponse.JSONSchema())
   static async Required(
     @This(CurrentUser) { user }: CurrentUser,
     @This(AccessController) access: AccessController,
   ) {
-    if (user.isSuperAdmin) return access.allow(Object.values(Permissions), [], true);
-    const roles = await user.roles.matching({ where: { enabled: true, deletedAt: null } });
-    if (!roles.length) throw new AccessDenyResponse(messages.ERROR_NOT_STAFF);
-    access.allow([Permissions.CONTENT], roles.flatMap(({ points }) => points));
+    await access.openFor(user);
   }
 }

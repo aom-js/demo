@@ -43,7 +43,8 @@ describe("админка", () => {
 
 describe.each(Object.entries(routers))("служба %s", (name, router) => {
   test("маршруты не делят обработчик, точки доступа не совпадают, цепочки сериализуются", () => {
-    expect(sharedEndpoints(router)).toEqual([]);
+    // вход MCP движка сам отвечает 405 на GET и DELETE одним методом
+    expect(sharedEndpoints(router).filter((line) => !line.startsWith("endpoint Mcp_PostOnly "))).toEqual([]);
     expect(identCollisions(router)).toEqual([]);
     expect(serializationErrors(router)).toEqual([]);
     expect(constructorThisRefs(router).found).toEqual([]);

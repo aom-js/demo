@@ -1,6 +1,7 @@
 import {
   AomWebSockets,
   ConflictResponse,
+  MCPPoint,
   MessageResponse,
   WebSocketsController,
   WrongDataResponse,
@@ -41,6 +42,7 @@ export class Item {
   @Title("Товар")
   @Before(ItemsData.ById)
   @AccessController.TypesRequired(Permissions.CONTENT)
+  @MCPPoint()
   @Next(ItemsData.Value)
   static async Index() {}
 
@@ -49,6 +51,7 @@ export class Item {
   @Before(ItemsData.ById, ItemPatchBody.Body)
   @AccessController.TypesRequired(Permissions.CONTENT)
   @Responses(WrongDataResponse.JSONSchema())
+  @MCPPoint()
   @Next(ItemsData.Saved)
   static async Patch(@This(ItemsData) data: ItemsData, @This(ItemPatchBody) { body }: ItemPatchBody) {
     await data.write(body);
@@ -102,6 +105,7 @@ export class Items {
   @Title("Список товаров")
   @Before(ItemsFilter.Apply)
   @AccessController.TypesRequired(Permissions.CONTENT)
+  @MCPPoint()
   @Next(ItemsData.List)
   static async Index() {}
 
@@ -117,6 +121,7 @@ export class Items {
   @Before(ItemBody.Body)
   @AccessController.TypesRequired(Permissions.CONTENT)
   @Responses(WrongDataResponse.JSONSchema())
+  @MCPPoint()
   @Next(ItemsData.Saved)
   static async Add(@This(ItemsData) data: ItemsData, @This(ItemBody) { body }: ItemBody) {
     await data.write(body);

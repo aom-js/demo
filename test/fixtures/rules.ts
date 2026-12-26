@@ -8,7 +8,7 @@ import type { WorldDef } from "./world";
 export const ANONYMOUS = "anonymous";
 
 /** маршруты админки, которым хватает входа сотрудника: точки доступа у них нет */
-export const STAFF_ONLY = ["get /api", "get /api/events", "post /api/mcp"];
+export const STAFF_ONLY = ["get /api", "get /api/events", "post /api/mcp", "get /api/mcp", "delete /api/mcp"];
 
 /** разделы, открытые только суперадминистратору */
 const ADMIN_SECTIONS = ["/api/users", "/api/roles"];
