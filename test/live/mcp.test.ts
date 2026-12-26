@@ -38,8 +38,6 @@ const rpc = async (service: "admin" | "public", method: string, params: Record<s
     "io.modelcontextprotocol/clientCapabilities": {},
   };
   const values = g.as(user, { headers, body: { jsonrpc: "2.0", id: 1, method, params: { ...params, _meta } } });
-  // `identify` читает заголовки самого запроса
-  values.ctx = { ...values.ctx, req: { ...values.ctx.req, headers: values.headers } };
   return (await router.routeOf(Mcp.Handle).apply(values)) as any;
 };
 const tools = async (service: "admin" | "public", user?: string) =>

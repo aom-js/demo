@@ -10,8 +10,9 @@ export function nextAddress(): string {
 
 /** Значения запроса для `route.apply(context())` — то, что в службе собирает `Server`. */
 export function context(values: Partial<HttpContextValues> = {}): HttpContextValues {
+  const { headers = {} } = values;
   return {
-    ctx: { req: { socket: { remoteAddress: nextAddress() } }, res: { setHeader() {} } },
+    ctx: { req: { headers, socket: { remoteAddress: nextAddress() } }, res: { setHeader() {} } },
     req: {},
     res: {},
     body: {},
@@ -19,7 +20,7 @@ export function context(values: Partial<HttpContextValues> = {}): HttpContextVal
     query: {},
     params: {},
     cookies: {},
-    headers: {},
+    headers,
     session: {},
     ...values,
   } as HttpContextValues;
