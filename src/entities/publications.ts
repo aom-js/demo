@@ -44,11 +44,17 @@ export class Publications extends EnabledEntity {
   @ManyToOne({ entity: () => Users })
   user: Rel<Users>;
 
+  @PropertySchema.Type({
+    value: () => PublicationsAttachments,
+    isArray: true,
+    description: "Вложения в порядке добавления",
+    readOnly: true,
+  })
   @OneToMany({
     entity: () => PublicationsAttachments,
     mappedBy: (attachment) => attachment.publication,
     where: { deletedAt: null },
-    hidden: true,
+    orderBy: { id: "asc" },
   })
   attachments = new Collection<PublicationsAttachments>(this);
 }

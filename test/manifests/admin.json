@@ -552,6 +552,678 @@
     },
     {
       "method": "delete",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publication_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publication_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_ById",
+          "origin": "Publication_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Publication_Delete",
+          "origin": "Publication_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "Publication"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/id-:attachmentId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachment_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachment_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachment_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentID_PathID",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "AttachmentID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "AttachmentID_PathValue",
+          "origin": "AttachmentID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "AttachmentID_Assign",
+          "origin": "AttachmentID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "AttachmentsData_Query",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "AttachmentsData_ById",
+          "origin": "Attachment_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "AttachmentsData_Define",
+          "origin": "AttachmentsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "Attachment_Delete",
+          "origin": "Attachment_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [
+            "Attachment"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
       "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -3951,6 +4623,1902 @@
             {
               "kind": "this",
               "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publications_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publications_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationsFilter_Query",
+          "origin": "PublicationsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "title",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsFilter"
+            }
+          ],
+          "creates": [
+            "PublicationsFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationsFilter_Apply",
+          "origin": "Publications_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Publications_Index",
+          "origin": "Publications_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "QueryStringPager_Query",
+          "origin": "PublicationsData_List",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_List",
+          "origin": "Publications_Index",
+          "via": "next",
+          "viaGroup": "Publications_Index",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publication_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publication_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_ById",
+          "origin": "Publication_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Publication_Index",
+          "origin": "Publication_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Publication"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "PublicationsData_Value",
+          "origin": "Publication_Index",
+          "via": "next",
+          "viaGroup": "Publication_Index",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachments_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachments_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachments_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentsData_Query",
+          "origin": "Attachments_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "Attachments_Index",
+          "origin": "Attachments_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "QueryStringPager_Query",
+          "origin": "AttachmentsData_List",
+          "via": "before",
+          "parent": 18,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "AttachmentsData_List",
+          "origin": "Attachments_Index",
+          "via": "next",
+          "viaGroup": "Attachments_Index",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/id-:attachmentId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachment_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachment_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachment_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentID_PathID",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "AttachmentID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "AttachmentID_PathValue",
+          "origin": "AttachmentID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "AttachmentID_Assign",
+          "origin": "AttachmentID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "AttachmentsData_Query",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "AttachmentsData_ById",
+          "origin": "Attachment_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "AttachmentsData_Define",
+          "origin": "AttachmentsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "Attachment_Index",
+          "origin": "Attachment_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Attachment"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 22,
+          "step": "AttachmentsData_Value",
+          "origin": "Attachment_Index",
+          "via": "next",
+          "viaGroup": "Attachment_Index",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachments_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachments_Total",
+          "via": "before",
+          "parent": 16,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachments_Total",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentsData_Query",
+          "origin": "Attachments_Total",
+          "via": "before",
+          "parent": 16,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "Attachments_Total",
+          "origin": "Attachments_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "AttachmentsData_Count",
+          "origin": "Attachments_Total",
+          "via": "next",
+          "viaGroup": "Attachments_Total",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/publications/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publications_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publications_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationsFilter_Query",
+          "origin": "PublicationsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "title",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsFilter"
+            }
+          ],
+          "creates": [
+            "PublicationsFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationsFilter_Apply",
+          "origin": "Publications_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Publications_Total",
+          "origin": "Publications_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Count",
+          "origin": "Publications_Total",
+          "via": "next",
+          "viaGroup": "Publications_Total",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
             }
           ],
           "creates": [],
@@ -10242,6 +12810,775 @@
     },
     {
       "method": "patch",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publication_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publication_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_ById",
+          "origin": "Publication_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationPatchBody_Body",
+          "origin": "Publication_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "filesId",
+                "title",
+                "content",
+                "filesAspectRatio",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationPatchBody"
+            }
+          ],
+          "creates": [
+            "PublicationPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Publication_Patch",
+          "origin": "Publication_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationPatchBody"
+            }
+          ],
+          "creates": [
+            "Publication"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "PublicationsData_Saved",
+          "origin": "Publication_Patch",
+          "via": "next",
+          "viaGroup": "Publication_Patch",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments/id-:attachmentId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachment_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachment_Patch",
+          "via": "before",
+          "parent": 22,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "AttachmentsData_OfPublication",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentsData_OfPublication",
+          "origin": "Attachment_Patch",
+          "via": "before",
+          "parent": 22,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "AttachmentID_PathID",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "AttachmentID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "AttachmentID_PathValue",
+          "origin": "AttachmentID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "AttachmentID_Assign",
+          "origin": "AttachmentID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "AttachmentsData_Query",
+          "origin": "AttachmentsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "AttachmentsData_ById",
+          "origin": "Attachment_Patch",
+          "via": "before",
+          "parent": 22,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "AttachmentsData_Define",
+          "origin": "AttachmentsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "AttachmentBody_Body",
+          "origin": "Attachment_Patch",
+          "via": "before",
+          "parent": 22,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "referenceId",
+                "referenceName"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentBody"
+            }
+          ],
+          "creates": [
+            "AttachmentBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 22,
+          "step": "Attachment_Patch",
+          "origin": "Attachment_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentBody"
+            }
+          ],
+          "creates": [
+            "Attachment"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 23,
+          "step": "AttachmentsData_Saved",
+          "origin": "Attachment_Patch",
+          "via": "next",
+          "viaGroup": "Attachment_Patch",
+          "parent": 22,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
       "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -13096,6 +16433,872 @@
             {
               "kind": "this",
               "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/publications",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publications_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publications_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationBody_Body",
+          "origin": "Publications_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "filesId",
+                "title",
+                "content",
+                "filesAspectRatio",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationBody"
+            }
+          ],
+          "creates": [
+            "PublicationBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "Publications_Add",
+          "origin": "Publications_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationBody"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationsData_Saved",
+          "origin": "Publications_Add",
+          "via": "next",
+          "viaGroup": "Publications_Add",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/attachments",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Attachments_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Attachments_Tag",
+          "origin": "Attachments",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Attachments"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Attachments_Add",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_ById",
+          "origin": "Attachments_Add",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "AttachmentBody_Body",
+          "origin": "Attachments_Add",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "referenceId",
+                "referenceName"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentBody"
+            }
+          ],
+          "creates": [
+            "AttachmentBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "Attachments_Add",
+          "origin": "Attachments_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "AttachmentBody"
+            }
+          ],
+          "creates": [
+            "AttachmentsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "AttachmentsData_Saved",
+          "origin": "Attachments_Add",
+          "via": "next",
+          "viaGroup": "Attachments_Add",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AttachmentsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/publications/id-:publicationId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/set",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Publication_Set"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Publications_Tag",
+          "origin": "Publications",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Publications"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Publication_Set",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "PublicationID_PathID",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "PublicationID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "PublicationID_PathValue",
+          "origin": "PublicationID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "PublicationID_Assign",
+          "origin": "PublicationID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "PublicationsData_Query",
+          "origin": "PublicationsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [
+            "PublicationsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "PublicationsData_ById",
+          "origin": "Publication_Set",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "PublicationsData_Define",
+          "origin": "PublicationsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "PublicationSetBody_Body",
+          "origin": "Publication_Set",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "publication",
+                "attachments"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationSetBody"
+            }
+          ],
+          "creates": [
+            "PublicationSetBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Publication_Set",
+          "origin": "Publication_Set",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PublicationSetBody"
+            }
+          ],
+          "creates": [
+            "Publication"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "PublicationsData_Saved",
+          "origin": "Publication_Set",
+          "via": "next",
+          "viaGroup": "Publication_Set",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PublicationsData"
             }
           ],
           "creates": [],

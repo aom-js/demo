@@ -5,6 +5,7 @@ import { CurrentUser } from "@/common/controllers/current-user";
 import { Users as UsersEntity } from "@/entities";
 import { AdminEvents } from "./events";
 import { Items } from "./items/routes";
+import { Publications } from "./publications/routes";
 import { References } from "./references";
 import { Roles } from "./roles/routes";
 import { Users } from "./users/routes";
@@ -15,6 +16,7 @@ import { Users } from "./users/routes";
 @Before(CurrentStaff.Required)
 @Bridge("/events", AdminEvents)
 @Bridge("/items", Items)
+@Bridge("/publications", Publications)
 @Bridge("/references", References)
 @Bridge("/roles", Roles)
 @Bridge("/users", Users)
