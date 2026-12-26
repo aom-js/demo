@@ -30,6 +30,990 @@
     },
     {
       "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "File_Index",
+          "origin": "File_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "FilesData_Value",
+          "origin": "File_Index",
+          "via": "next",
+          "viaGroup": "File_Index",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/crop",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "CropQuery_Query",
+          "origin": "File_Crop",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "ratio",
+                "maxWidth"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CropQuery"
+            }
+          ],
+          "creates": [
+            "CropQuery"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "File_Crop",
+          "origin": "File_Crop",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CropQuery"
+            }
+          ],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "FilesData_Inline",
+          "origin": "File_Crop",
+          "via": "next",
+          "viaGroup": "File_Crop",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/download",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "File_Download",
+          "origin": "File_Download",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "FilesData_Attachment",
+          "origin": "File_Download",
+          "via": "next",
+          "viaGroup": "File_Download",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/image.jpg",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "File_Jpg",
+          "origin": "File_Jpg",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "FilesData_Inline",
+          "origin": "File_Jpg",
+          "via": "next",
+          "viaGroup": "File_Jpg",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/preview",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "File_Preview",
+          "origin": "File_Preview",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "FilesData_Inline",
+          "origin": "File_Preview",
+          "via": "next",
+          "viaGroup": "File_Preview",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/id-:fileId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/stream",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "FileID_PathID",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "FileID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "FileID_PathValue",
+          "origin": "FileID_PathID",
+          "via": "after",
+          "parent": 1,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "FileID_Assign",
+          "origin": "FileID_PathValue",
+          "via": "after",
+          "parent": 2,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "FilesData_Query",
+          "origin": "FilesData_ById",
+          "via": "before",
+          "parent": 5,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [
+            "FilesData",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "FilesData_ById",
+          "origin": "File",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "this",
+              "subject": "FileID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "FilesData_Define",
+          "origin": "FilesData_ById",
+          "via": "after",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "File_Stream",
+          "origin": "File_Stream",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "File"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "FilesData_Inline",
+          "origin": "File_Stream",
+          "via": "next",
+          "viaGroup": "File_Stream",
+          "parent": 7,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "FilesData"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
       "path": "/openapi.json",
       "markers": {},
       "steps": [
@@ -212,6 +1196,123 @@
           "creates": [
             "VisualizerController"
           ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "Files_Tag",
+          "origin": "Files",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Files"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "Files_Add",
+          "via": "before",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "Upload_Read",
+          "origin": "Files_Add",
+          "via": "before",
+          "parent": 5,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Upload"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "Upload"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Files_Add",
+          "origin": "Files_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Upload"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            }
+          ],
+          "creates": [],
           "hooks": []
         }
       ]

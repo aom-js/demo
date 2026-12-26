@@ -27,4 +27,8 @@ export const en: Record<keyof typeof ru, string> = {
   CURRENCY_IN_USE: "Some items are priced in this currency",
   ITEM_IN_USE: "The item is attached to publications — detach it first",
   CATEGORY_IN_USE: "The category has items",
+  FILE_NOT_IMAGE: "Not an image, or the image is damaged",
+  FILE_NOT_READY: "The image is not ready, try again later",
+  FILE_TOO_LARGE: "The file is too large or there are too many files",
+  FILE_WRONG_FORM: "Expected a form with non-empty files",
 };
