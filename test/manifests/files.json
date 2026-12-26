@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "method": "get",
+      "path": "/",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "ModuleRoot_Index",
+          "origin": "ModuleRoot_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ModuleRoot"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/openapi.json",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "ModuleRoot_JSONDocs",
+          "via": "before",
+          "parent": 1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "ModuleRoot_JSONDocs",
+          "origin": "ModuleRoot_JSONDocs",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ModuleRoot"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/swagger.html",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "ModuleRoot_Swagger",
+          "via": "before",
+          "parent": 1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "ModuleRoot_Swagger",
+          "origin": "ModuleRoot_Swagger",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/visualizer",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "VisualizerController",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "VisualizerController_Page",
+          "origin": "VisualizerController_Page",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "VisualizerController"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/visualizer.json",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "VisualizerController",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "VisualizerController_Data",
+          "origin": "VisualizerController_Data",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [
+            "VisualizerController"
+          ],
+          "hooks": []
+        }
+      ]
+    }
+  ]
+}

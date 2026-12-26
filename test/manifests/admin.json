@@ -1,0 +1,6532 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "method": "delete",
+      "path": "/api/roles/id-:roleId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Role_Delete"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Role_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RoleID_PathID",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "RoleID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "RoleID_PathValue",
+          "origin": "RoleID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RoleID_Assign",
+          "origin": "RoleID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "RolesData_Query",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "RolesData_ById",
+          "origin": "Role_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "RolesData_Define",
+          "origin": "RolesData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Role_Delete",
+          "origin": "Role_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "Role"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins/id-:loginId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogin_Delete"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogin_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "LoginsData_OfUser",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginsData_OfUser",
+          "origin": "UserLogin_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginID_PathID",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "LoginID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "LoginID_PathValue",
+          "origin": "LoginID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "LoginID_Assign",
+          "origin": "LoginID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "LoginsData_Query",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "LoginsData_ById",
+          "origin": "UserLogin_Delete",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "LoginsData_Define",
+          "origin": "LoginsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "UserLogin_Delete",
+          "origin": "UserLogin_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [
+            "UserLogin"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "ModuleRoot_Index",
+          "origin": "ModuleRoot_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ModuleRoot"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Api_Index",
+          "origin": "Api_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            }
+          ],
+          "creates": [
+            "Api"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/roles",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Roles_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Roles_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RolesFilter_Query",
+          "origin": "RolesFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "RolesFilter"
+            }
+          ],
+          "creates": [
+            "RolesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "RolesData_Query",
+          "origin": "RolesFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RolesFilter_Apply",
+          "origin": "Roles_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Roles_Index",
+          "origin": "Roles_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "QueryStringPager_Query",
+          "origin": "RolesData_List",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "RolesData_List",
+          "origin": "Roles_Index",
+          "via": "next",
+          "viaGroup": "Roles_Index",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/roles/id-:roleId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Role_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Role_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RoleID_PathID",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "RoleID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "RoleID_PathValue",
+          "origin": "RoleID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RoleID_Assign",
+          "origin": "RoleID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "RolesData_Query",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "RolesData_ById",
+          "origin": "Role_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "RolesData_Define",
+          "origin": "RolesData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Role_Index",
+          "origin": "Role_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Role"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "RolesData_Value",
+          "origin": "Role_Index",
+          "via": "next",
+          "viaGroup": "Role_Index",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/roles/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Roles_Total"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Roles_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RolesFilter_Query",
+          "origin": "RolesFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "RolesFilter"
+            }
+          ],
+          "creates": [
+            "RolesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "RolesData_Query",
+          "origin": "RolesFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RolesFilter_Apply",
+          "origin": "Roles_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Roles_Total",
+          "origin": "Roles_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "RolesData_Count",
+          "origin": "Roles_Total",
+          "via": "next",
+          "viaGroup": "Roles_Total",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Users_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Users_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "UsersFilter_Query",
+          "origin": "UsersFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "username",
+                "phone",
+                "email",
+                "unauthorized",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "UsersFilter"
+            }
+          ],
+          "creates": [
+            "UsersFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UsersData_Query",
+          "origin": "UsersFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UsersFilter_Apply",
+          "origin": "Users_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Users_Index",
+          "origin": "Users_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "QueryStringPager_Query",
+          "origin": "UsersData_List",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_List",
+          "origin": "Users_Index",
+          "via": "next",
+          "viaGroup": "Users_Index",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "User_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "User_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_ById",
+          "origin": "User_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "User_Index",
+          "origin": "User_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "User"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "UsersData_Value",
+          "origin": "User_Index",
+          "via": "next",
+          "viaGroup": "User_Index",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogins_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogins_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "LoginsData_OfUser",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginsData_OfUser",
+          "origin": "UserLogins_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginsData_Query",
+          "origin": "UserLogins_Index",
+          "via": "before",
+          "parent": 16,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "UserLogins_Index",
+          "origin": "UserLogins_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "QueryStringPager_Query",
+          "origin": "LoginsData_List",
+          "via": "before",
+          "parent": 18,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "LoginsData_List",
+          "origin": "UserLogins_Index",
+          "via": "next",
+          "viaGroup": "UserLogins_Index",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins/id-:loginId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogin_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogin_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "LoginsData_OfUser",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginsData_OfUser",
+          "origin": "UserLogin_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginID_PathID",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "LoginID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "LoginID_PathValue",
+          "origin": "LoginID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "LoginID_Assign",
+          "origin": "LoginID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "LoginsData_Query",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "LoginsData_ById",
+          "origin": "UserLogin_Index",
+          "via": "before",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "LoginsData_Define",
+          "origin": "LoginsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "UserLogin_Index",
+          "origin": "UserLogin_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "UserLogin"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 22,
+          "step": "LoginsData_Value",
+          "origin": "UserLogin_Index",
+          "via": "next",
+          "viaGroup": "UserLogin_Index",
+          "parent": 21,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/permissions",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserPermissions_Index"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserPermissions_Tag",
+          "origin": "UserPermissions",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserPermissions"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserPermissions_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "UserPermissions_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "UserPermissions_Index",
+          "origin": "UserPermissions_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "UserPermissions_Answer",
+          "origin": "UserPermissions_Index",
+          "via": "next",
+          "viaGroup": "UserPermissions_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/users/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Users_Total"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Users_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "UsersFilter_Query",
+          "origin": "UsersFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "username",
+                "phone",
+                "email",
+                "unauthorized",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "UsersFilter"
+            }
+          ],
+          "creates": [
+            "UsersFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UsersData_Query",
+          "origin": "UsersFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UsersFilter_Apply",
+          "origin": "Users_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Users_Total",
+          "origin": "Users_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Count",
+          "origin": "Users_Total",
+          "via": "next",
+          "viaGroup": "Users_Total",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/openapi.json",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "ModuleRoot_JSONDocs",
+          "via": "before",
+          "parent": 1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "ModuleRoot_JSONDocs",
+          "origin": "ModuleRoot_JSONDocs",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ModuleRoot"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/swagger.html",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "ModuleRoot_Swagger",
+          "via": "before",
+          "parent": 1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "ModuleRoot_Swagger",
+          "origin": "ModuleRoot_Swagger",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "ModuleRoot"
+          ],
+          "hooks": [
+            "ModuleRoot_InitRoutes"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/visualizer",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "VisualizerController",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "VisualizerController_Page",
+          "origin": "VisualizerController_Page",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "route"
+            },
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "VisualizerController"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/visualizer.json",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AuthBasic_Required",
+          "origin": "VisualizerController",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "ctx"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthBasic"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "VisualizerController_Data",
+          "origin": "VisualizerController_Data",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [
+            "VisualizerController"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/roles/id-:roleId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Role_Patch"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Role_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RoleID_PathID",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "RoleID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "RoleID_PathValue",
+          "origin": "RoleID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RoleID_Assign",
+          "origin": "RoleID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "RolesData_Query",
+          "origin": "RolesData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "RolesData_ById",
+          "origin": "Role_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "RoleID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "RolesData_Define",
+          "origin": "RolesData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "RolePatchBody_Body",
+          "origin": "Role_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "points",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "RolePatchBody"
+            }
+          ],
+          "creates": [
+            "RolePatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Role_Patch",
+          "origin": "Role_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "RolePatchBody"
+            }
+          ],
+          "creates": [
+            "Role"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "RolesData_Saved",
+          "origin": "Role_Patch",
+          "via": "next",
+          "viaGroup": "Role_Patch",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "User_Patch"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "User_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_ById",
+          "origin": "User_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UserPatchBody_Body",
+          "origin": "User_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "profile",
+                "photoId",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "UserPatchBody"
+            }
+          ],
+          "creates": [
+            "UserPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "User_Patch",
+          "origin": "User_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserPatchBody"
+            }
+          ],
+          "creates": [
+            "User"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "UsersData_Saved",
+          "origin": "User_Patch",
+          "via": "next",
+          "viaGroup": "User_Patch",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins/id-:loginId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogin_Patch"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogin_Patch",
+          "via": "before",
+          "parent": 23,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "LoginsData_OfUser",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginsData_OfUser",
+          "origin": "UserLogin_Patch",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginID_PathID",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "LoginID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "LoginID_PathValue",
+          "origin": "LoginID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "LoginID_Assign",
+          "origin": "LoginID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "LoginsData_Query",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "LoginsData_ById",
+          "origin": "UserLogin_Patch",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "LoginsData_Define",
+          "origin": "LoginsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "LoginPatchBody_Body",
+          "origin": "LoginPatchBody_Normalize",
+          "via": "before",
+          "parent": 22,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "value",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "LoginPatchBody"
+            }
+          ],
+          "creates": [
+            "LoginPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 22,
+          "step": "LoginPatchBody_Normalize",
+          "origin": "UserLogin_Patch",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginPatchBody"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 23,
+          "step": "UserLogin_Patch",
+          "origin": "UserLogin_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginPatchBody"
+            }
+          ],
+          "creates": [
+            "UserLogin"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 24,
+          "step": "LoginsData_Saved",
+          "origin": "UserLogin_Patch",
+          "via": "next",
+          "viaGroup": "UserLogin_Patch",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/permissions",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserPermissions_Patch"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserPermissions_Tag",
+          "origin": "UserPermissions",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserPermissions"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserPermissions_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "UserPermissions_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "PermissionsPatchBody_Body",
+          "origin": "UserPermissions_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "isSuperAdmin",
+                "rolesId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PermissionsPatchBody"
+            }
+          ],
+          "creates": [
+            "PermissionsPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "UserPermissions_Patch",
+          "origin": "UserPermissions_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "PermissionsPatchBody"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "UserPermissions_Answer",
+          "origin": "UserPermissions_Patch",
+          "via": "next",
+          "viaGroup": "UserPermissions_Patch",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/roles",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Roles_Add"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Roles_Tag",
+          "origin": "Roles",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Roles"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Roles_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "RoleBody_Body",
+          "origin": "Roles_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "points",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "RoleBody"
+            }
+          ],
+          "creates": [
+            "RoleBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "Roles_Add",
+          "origin": "Roles_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            },
+            {
+              "kind": "this",
+              "subject": "RoleBody"
+            }
+          ],
+          "creates": [
+            "RolesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "RolesData_Saved",
+          "origin": "Roles_Add",
+          "via": "next",
+          "viaGroup": "Roles_Add",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "RolesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/users",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Users_Add"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Users_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "UserBody_Body",
+          "origin": "Users_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "photoId",
+                "profile",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "UserBody"
+            }
+          ],
+          "creates": [
+            "UserBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "Users_Add",
+          "origin": "Users_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserBody"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UsersData_Saved",
+          "origin": "Users_Add",
+          "via": "next",
+          "viaGroup": "Users_Add",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/users/check-login",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Users_CheckLogin"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Users_CheckLogin",
+          "via": "before",
+          "parent": 9,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "LoginCheckBody_Body",
+          "origin": "LoginCheckBody_Normalize",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "type",
+                "value"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "LoginCheckBody"
+            }
+          ],
+          "creates": [
+            "LoginCheckBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "LoginCheckBody_Normalize",
+          "origin": "Users_CheckLogin",
+          "via": "before",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginCheckBody"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Users_CheckLogin",
+          "origin": "Users_CheckLogin",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "DBData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginCheckBody"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogins_Add"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogins_Add",
+          "via": "before",
+          "parent": 16,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "UserLogins_Add",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginBody_Body",
+          "origin": "LoginBody_Normalize",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "type",
+                "value",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "LoginBody"
+            }
+          ],
+          "creates": [
+            "LoginBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginBody_Normalize",
+          "origin": "UserLogins_Add",
+          "via": "before",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginBody"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "UserLogins_Add",
+          "origin": "UserLogins_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginBody"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "LoginsData_Saved",
+          "origin": "UserLogins_Add",
+          "via": "next",
+          "viaGroup": "UserLogins_Add",
+          "parent": 16,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/users/id-:userId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/logins/id-:loginId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/password",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "UserLogin_Password"
+          ],
+          "accessTypes": [
+            "admin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Users_Tag",
+          "origin": "Users",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Users"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "UserLogins_Tag",
+          "origin": "UserLogins",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "UserLogins"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "UserLogin_Password",
+          "via": "before",
+          "parent": 23,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "UserID_PathID",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "UserID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "UserID_PathValue",
+          "origin": "UserID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "UserID_Assign",
+          "origin": "UserID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "UsersData_Query",
+          "origin": "UsersData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "UsersData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "UsersData_ById",
+          "origin": "LoginsData_OfUser",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            },
+            {
+              "kind": "this",
+              "subject": "UserID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "UsersData_Define",
+          "origin": "UsersData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "LoginsData_OfUser",
+          "origin": "UserLogin_Password",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "UsersData"
+            }
+          ],
+          "creates": [
+            "LoginsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "LoginID_PathID",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "LoginID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "LoginID_PathValue",
+          "origin": "LoginID_PathID",
+          "via": "after",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 17,
+          "step": "LoginID_Assign",
+          "origin": "LoginID_PathValue",
+          "via": "after",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 18,
+          "step": "LoginsData_Query",
+          "origin": "LoginsData_ById",
+          "via": "before",
+          "parent": 19,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 19,
+          "step": "LoginsData_ById",
+          "origin": "UserLogin_Password",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "LoginID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 20,
+          "step": "LoginsData_Define",
+          "origin": "LoginsData_ById",
+          "via": "after",
+          "parent": 19,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 21,
+          "step": "PasswordBody_Body",
+          "origin": "PasswordBody_Confirm",
+          "via": "before",
+          "parent": 22,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "password",
+                "passwordConfirm"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "PasswordBody"
+            }
+          ],
+          "creates": [
+            "PasswordBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 22,
+          "step": "PasswordBody_Confirm",
+          "origin": "UserLogin_Password",
+          "via": "before",
+          "parent": 23,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "PasswordBody"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 23,
+          "step": "UserLogin_Password",
+          "origin": "UserLogin_Password",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "LoginsData"
+            },
+            {
+              "kind": "this",
+              "subject": "PasswordBody"
+            }
+          ],
+          "creates": [
+            "UserLogin"
+          ],
+          "hooks": []
+        }
+      ]
+    }
+  ]
+}

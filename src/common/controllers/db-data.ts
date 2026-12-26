@@ -6,4 +6,17 @@ import { db } from "@/config/db";
 @Controller()
 export class DBData {
   readonly em: EntityManager = db.em.fork();
+
+  /** всё или ничего: ошибка внутри отменяет и записанное до неё */
+  async transaction<T>(work: () => Promise<T>): Promise<T> {
+    await this.em.begin();
+    try {
+      const result = await work();
+      await this.em.commit();
+      return result;
+    } catch (error) {
+      await this.em.rollback();
+      throw error;
+    }
+  }
 }

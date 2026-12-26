@@ -1,7 +1,7 @@
 /* пароли и токены: одно место и для службы входа, и для админки, и для проверки запроса */
 import { CommonResponse } from "@aom-js/api";
 import { ComponentSchema, PropertySchema } from "@aom-js/schemer";
-import type { EntityManager } from "@mikro-orm/postgresql";
+import type { EntityManager, FilterQuery } from "@mikro-orm/postgresql";
 import { config } from "@/config/config";
 import { Logins, LoginsSecrets, LoginsTokens, Users } from "@/entities";
 import { normalizeLogin } from "./functions/logins";
@@ -44,8 +44,9 @@ export const findToken = (em: EntityManager, accessToken: string) =>
     { populate: ["login.user"] },
   );
 
-export const revokeTokens = (em: EntityManager, login: Logins) =>
-  em.nativeUpdate(LoginsTokens, { login: login.id, deletedAt: null }, { deletedAt: new Date() });
+/** гасит токены логинов, которые подходят под условие: одного — `{ id }`, всех у человека — `{ user }` */
+export const revokeTokens = (em: EntityManager, login: FilterQuery<Logins>) =>
+  em.nativeUpdate(LoginsTokens, { login, deletedAt: null }, { deletedAt: new Date() });
 
 /** новый пароль логина; выданные токены гаснут */
 export async function setPassword(em: EntityManager, login: Logins, password: string): Promise<void> {
@@ -56,7 +57,7 @@ export async function setPassword(em: EntityManager, login: Logins, password: st
       { ...new LoginsSecrets(), login: login.id, type: SecretTypes.PASSWORD, hash },
       { onConflictFields: ["login", "type"], onConflictMergeFields: ["hash", "updatedAt"] },
     );
-    await revokeTokens(tx, login);
+    await revokeTokens(tx, { id: login.id });
   });
 }
 
