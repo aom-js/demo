@@ -86,9 +86,11 @@ test("больше предела, лишний файл, пустой файл 
   expect({ rows: await count(), files: (await readdir(dir)).length }).toEqual(before);
 });
 
-test("несколько файлов одним запросом", async () => {
-  const response = await upload(["a", "b"].map((name) => new File([name], name, { type: "text/plain" })));
-  expect(((await response.json()) as Files[]).map(({ name }) => name)).toEqual(["a", "b"]);
+test("несколько файлов одним запросом: ответ — в том же порядке, хотя мелкие записываются раньше", async () => {
+  const names = ["a", "b", "c"];
+  const sizes = [90_000, 1, 1];
+  const response = await upload(names.map((name, n) => new File(["x".repeat(sizes[n])], name, { type: "text/plain" })));
+  expect(((await response.json()) as Files[]).map(({ name }) => name)).toEqual(names);
 });
 
 test("страница или картинка с кодом не выполнится: содержимое изолировано, тип не угадывается", async () => {

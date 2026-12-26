@@ -63,7 +63,10 @@ export class Upload {
     // то, что записано до ошибки, formidable удаляет сам
     form.on("error", () => (failed = true));
     const [, parts] = await form.parse(req);
-    const files = Object.values(parts).flatMap((list) => list ?? []);
+    // formidable отдаёт файлы по мере записи; имена (uuid v7) идут по возрастанию в порядке формы
+    const files = Object.values(parts)
+      .flatMap((list) => list ?? [])
+      .sort((a, b) => (a.newFilename < b.newFilename ? -1 : 1));
     if (count > maxFiles) {
       await erase(files);
       throw new PayloadTooLargeResponse(messages.FILE_TOO_LARGE);
