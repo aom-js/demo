@@ -10,8 +10,9 @@ services:
       POSTGRES_DB: ${PG_DB_NAME}
     ports: ["127.0.0.1:${PG_DB_PORT}:5432"]
     volumes: ["postgres:/var/lib/postgresql"]
+    # по TCP: пока база создаётся, временный сервер отвечает только через сокет
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 2s
       timeout: 3s
       retries: 30
