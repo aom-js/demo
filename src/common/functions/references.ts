@@ -3,6 +3,9 @@ import type { EntityManager } from "@mikro-orm/postgresql";
 import type { DefaultEntity } from "@/common/entities";
 import { messages } from "@/constants";
 
+/** условие для `checkReferences`: из файлов подходят только картинки */
+export const IMAGE = { type: { $like: "image/%" } };
+
 type Entity<T extends DefaultEntity> = new () => T;
 
 /**

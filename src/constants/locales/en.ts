@@ -25,4 +25,6 @@ export const en: Record<keyof typeof ru, string> = {
   PASSWORD_SET: "The password has been set",
   MARKETPLACE_IN_USE: "The marketplace is linked to countries — unlink it first",
   CURRENCY_IN_USE: "Some items are priced in this currency",
+  ITEM_IN_USE: "The item is attached to publications — detach it first",
+  CATEGORY_IN_USE: "The category has items",
 };

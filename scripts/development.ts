@@ -4,5 +4,6 @@ import "@/modules/auth";
 import "@/modules/admin";
 import "@/modules/public";
 import "@/modules/files";
+import "@/executors/worker";
 
 stopOnSignals();

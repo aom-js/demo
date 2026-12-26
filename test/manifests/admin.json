@@ -3,6 +3,555 @@
   "routes": [
     {
       "method": "delete",
+      "path": "/api/items/categories/id-:categoryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Category_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Category_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoryID_PathID",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CategoryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CategoryID_PathValue",
+          "origin": "CategoryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoryID_Assign",
+          "origin": "CategoryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CategoriesData_Query",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CategoriesData_ById",
+          "origin": "Category_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CategoriesData_Define",
+          "origin": "CategoriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Category_Delete",
+          "origin": "Category_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "Category"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
+      "path": "/api/items/id-:itemId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Item_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Item_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemID_PathID",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "ItemID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "ItemID_PathValue",
+          "origin": "ItemID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemID_Assign",
+          "origin": "ItemID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ItemsData_Query",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "ItemsData_ById",
+          "origin": "Item_Delete",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "ItemsData_Define",
+          "origin": "ItemsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Item_Delete",
+          "origin": "Item_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "Item"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
       "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -1660,6 +2209,1751 @@
           "creates": [
             "Api"
           ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/events",
+      "markers": {},
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "AdminEvents_Connect",
+          "origin": "AdminEvents_Connect",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "ctx"
+            }
+          ],
+          "creates": [
+            "AdminEvents"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Items_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Items_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemsFilter_Query",
+          "origin": "ItemsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "categoryId",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ItemsFilter"
+            }
+          ],
+          "creates": [
+            "ItemsFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "ItemsData_Query",
+          "origin": "ItemsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemsFilter_Apply",
+          "origin": "Items_Index",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Items_Index",
+          "origin": "Items_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "QueryStringPager_Query",
+          "origin": "ItemsData_List",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "ItemsData_List",
+          "origin": "Items_Index",
+          "via": "next",
+          "viaGroup": "Items_Index",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items/categories",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Categories_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Categories_Index",
+          "via": "before",
+          "parent": 11,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoriesFilter_Query",
+          "origin": "CategoriesFilter_Apply",
+          "via": "before",
+          "parent": 10,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CategoriesFilter"
+            }
+          ],
+          "creates": [
+            "CategoriesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CategoriesData_Query",
+          "origin": "CategoriesFilter_Apply",
+          "via": "before",
+          "parent": 10,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoriesFilter_Apply",
+          "origin": "Categories_Index",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Categories_Index",
+          "origin": "Categories_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "QueryStringPager_Query",
+          "origin": "CategoriesData_List",
+          "via": "before",
+          "parent": 13,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CategoriesData_List",
+          "origin": "Categories_Index",
+          "via": "next",
+          "viaGroup": "Categories_Index",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items/categories/id-:categoryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Category_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Category_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoryID_PathID",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CategoryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CategoryID_PathValue",
+          "origin": "CategoryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoryID_Assign",
+          "origin": "CategoryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CategoriesData_Query",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CategoriesData_ById",
+          "origin": "Category_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CategoriesData_Define",
+          "origin": "CategoriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Category_Index",
+          "origin": "Category_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Category"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "CategoriesData_Value",
+          "origin": "Category_Index",
+          "via": "next",
+          "viaGroup": "Category_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items/categories/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Categories_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Categories_Total",
+          "via": "before",
+          "parent": 11,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoriesFilter_Query",
+          "origin": "CategoriesFilter_Apply",
+          "via": "before",
+          "parent": 10,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CategoriesFilter"
+            }
+          ],
+          "creates": [
+            "CategoriesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CategoriesData_Query",
+          "origin": "CategoriesFilter_Apply",
+          "via": "before",
+          "parent": 10,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoriesFilter_Apply",
+          "origin": "Categories_Total",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Categories_Total",
+          "origin": "Categories_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CategoriesData_Count",
+          "origin": "Categories_Total",
+          "via": "next",
+          "viaGroup": "Categories_Total",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items/id-:itemId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Item_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Item_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemID_PathID",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "ItemID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "ItemID_PathValue",
+          "origin": "ItemID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemID_Assign",
+          "origin": "ItemID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ItemsData_Query",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "ItemsData_ById",
+          "origin": "Item_Index",
+          "via": "before",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "ItemsData_Define",
+          "origin": "ItemsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "Item_Index",
+          "origin": "Item_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Item"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "ItemsData_Value",
+          "origin": "Item_Index",
+          "via": "next",
+          "viaGroup": "Item_Index",
+          "parent": 13,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/items/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Items_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Items_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemsFilter_Query",
+          "origin": "ItemsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "categoryId",
+                "enabled",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ItemsFilter"
+            }
+          ],
+          "creates": [
+            "ItemsFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "ItemsData_Query",
+          "origin": "ItemsFilter_Apply",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemsFilter_Apply",
+          "origin": "Items_Total",
+          "via": "before",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "Items_Total",
+          "origin": "Items_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "ItemsData_Count",
+          "origin": "Items_Total",
+          "via": "next",
+          "viaGroup": "Items_Total",
+          "parent": 10,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
           "hooks": []
         }
       ]
@@ -7299,6 +9593,655 @@
     },
     {
       "method": "patch",
+      "path": "/api/items/categories/id-:categoryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Category_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Category_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoryID_PathID",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CategoryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CategoryID_PathValue",
+          "origin": "CategoryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoryID_Assign",
+          "origin": "CategoryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CategoriesData_Query",
+          "origin": "CategoriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CategoriesData_ById",
+          "origin": "Category_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CategoriesData_Define",
+          "origin": "CategoriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "CategoryPatchBody_Body",
+          "origin": "Category_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "filesId",
+                "name",
+                "description",
+                "alias",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryPatchBody"
+            }
+          ],
+          "creates": [
+            "CategoryPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "Category_Patch",
+          "origin": "Category_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryPatchBody"
+            }
+          ],
+          "creates": [
+            "Category"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "CategoriesData_Saved",
+          "origin": "Category_Patch",
+          "via": "next",
+          "viaGroup": "Category_Patch",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/items/id-:itemId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Item_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Item_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemID_PathID",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "ItemID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "ItemID_PathValue",
+          "origin": "ItemID_PathID",
+          "via": "after",
+          "parent": 7,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemID_Assign",
+          "origin": "ItemID_PathValue",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ItemsData_Query",
+          "origin": "ItemsData_ById",
+          "via": "before",
+          "parent": 11,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "ItemsData_ById",
+          "origin": "Item_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "ItemsData_Define",
+          "origin": "ItemsData_ById",
+          "via": "after",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "ItemPatchBody_Body",
+          "origin": "Item_Patch",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "categoryId",
+                "prices",
+                "name",
+                "description",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ItemPatchBody"
+            }
+          ],
+          "creates": [
+            "ItemPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Item_Patch",
+          "origin": "Item_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemPatchBody"
+            }
+          ],
+          "creates": [
+            "Item"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "ItemsData_Saved",
+          "origin": "Item_Patch",
+          "via": "next",
+          "viaGroup": "Item_Patch",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
       "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -9710,6 +12653,449 @@
             {
               "kind": "this",
               "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/items",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Items_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "AccessController_Required",
+          "origin": "Items_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "ItemBody_Body",
+          "origin": "Items_Add",
+          "via": "before",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "categoryId",
+                "prices",
+                "name",
+                "description",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ItemBody"
+            }
+          ],
+          "creates": [
+            "ItemBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "Items_Add",
+          "origin": "Items_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            },
+            {
+              "kind": "this",
+              "subject": "ItemBody"
+            }
+          ],
+          "creates": [
+            "ItemsData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "ItemsData_Saved",
+          "origin": "Items_Add",
+          "via": "next",
+          "viaGroup": "Items_Add",
+          "parent": 8,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "ItemsData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/items/categories",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Categories_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "Items_Tag",
+          "origin": "Items",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Items"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Categories_Tag",
+          "origin": "Categories",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Categories"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Categories_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CategoryBody_Body",
+          "origin": "Categories_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "filesId",
+                "name",
+                "description",
+                "alias",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryBody"
+            }
+          ],
+          "creates": [
+            "CategoryBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Categories_Add",
+          "origin": "Categories_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CategoryBody"
+            }
+          ],
+          "creates": [
+            "CategoriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CategoriesData_Saved",
+          "origin": "Categories_Add",
+          "via": "next",
+          "viaGroup": "Categories_Add",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CategoriesData"
             }
           ],
           "creates": [],

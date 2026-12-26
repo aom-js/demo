@@ -90,6 +90,10 @@ class SmsConfig {
   @IsBoolean()
   enabled: boolean;
 
+  /** адрес, на который уходит форма с сообщением */
+  @IsString()
+  url: string;
+
   @IsString()
   sender: string;
 

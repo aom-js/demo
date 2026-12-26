@@ -11,5 +11,11 @@
     "login": "demo@example.com",
     "password": ""
   },
-  "sms": { "enabled": false, "sender": "aom-js", "login": "demo", "password": "" }
+  "sms": {
+    "enabled": false,
+    "url": "https://smsc.ru/sys/send.php",
+    "sender": "aom-js",
+    "login": "demo",
+    "password": ""
+  }
 }

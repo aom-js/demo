@@ -1,4 +1,4 @@
-/* одна служба: bun scripts/service.ts auth|admin|public|files */
+/* одна служба: bun scripts/service.ts auth|admin|public|files|worker */
 import { stopOnSignals } from "@/config/shutdown";
 
 const services: Record<string, () => Promise<unknown>> = {
@@ -6,6 +6,7 @@ const services: Record<string, () => Promise<unknown>> = {
   admin: () => import("@/modules/admin"),
   public: () => import("@/modules/public"),
   files: () => import("@/modules/files"),
+  worker: () => import("@/executors/worker"),
 };
 
 const name = process.argv[2] ?? "";

@@ -31,6 +31,13 @@ if (process.env.AOM_TEST_DB === "1") {
   process.env.PG_DB_PORT = "1";
 }
 
+// рядом может работать `bun run start`: у тестов свои топики и порты
+process.env.INSTANCE_KEY = "aom-demo-test";
+for (const [name, port] of Object.entries({ AUTH: 17510, ADMIN: 17110, PUBLIC: 17310, FILES: 17560 })) {
+  process.env[`${name}_API_PORT`] = String(port);
+  process.env[`${name}_API_HOST`] = `http://localhost:${port}`;
+}
+
 process.env.CONFIG_FILE = "config.sample.json";
 delete process.env.BASIC_AUTH;
 

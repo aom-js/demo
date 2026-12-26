@@ -3,6 +3,8 @@ import { Before, Bridge, Controller, Get, Responses, This, Title } from "@aom-js
 import { CurrentStaff } from "@/common/controllers/access";
 import { CurrentUser } from "@/common/controllers/current-user";
 import { Users as UsersEntity } from "@/entities";
+import { AdminEvents } from "./events";
+import { Items } from "./items/routes";
 import { References } from "./references";
 import { Roles } from "./roles/routes";
 import { Users } from "./users/routes";
@@ -11,6 +13,8 @@ import { Users } from "./users/routes";
 @Controller()
 @Title("Админка")
 @Before(CurrentStaff.Required)
+@Bridge("/events", AdminEvents)
+@Bridge("/items", Items)
 @Bridge("/references", References)
 @Bridge("/roles", Roles)
 @Bridge("/users", Users)
