@@ -1,0 +1,26 @@
+name: aom-demo
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: aom-demo-postgres
+    environment:
+      POSTGRES_USER: ${PG_DB_USER}
+      POSTGRES_PASSWORD: ${PG_DB_PASSWORD}
+      POSTGRES_DB: ${PG_DB_NAME}
+    ports: ["127.0.0.1:${PG_DB_PORT}:5432"]
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  nats:
+    image: nats:2-alpine
+    container_name: aom-demo-nats
+    command: ["--user", "${NATS_USERNAME}", "--pass", "${NATS_PASSWORD}", "-m", "8222"]
+    ports: ["127.0.0.1:25422:4222", "127.0.0.1:25822:8222"]
+
+volumes:
+  postgres:

@@ -1,0 +1,15 @@
+{
+  "tokens": { "lifetimeDays": 30 },
+  "codes": { "lifetimeMinutes": 5, "intervalSeconds": 60, "attempts": 5 },
+  "files": { "dir": "./data/files", "maxFileSize": 20971520, "maxFiles": 10 },
+  "email": {
+    "enabled": false,
+    "from": "aom-js demo <demo@example.com>",
+    "host": "smtp.example.com",
+    "port": 465,
+    "secure": true,
+    "login": "demo@example.com",
+    "password": ""
+  },
+  "sms": { "enabled": false, "sender": "aom-js", "login": "demo", "password": "" }
+}

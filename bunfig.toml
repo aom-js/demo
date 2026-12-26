@@ -1,0 +1,3 @@
+[test]
+# до тестовых файлов: reflect-metadata, адрес тестовой базы, заглушка шины
+preload = ["./test/helpers/setup.ts"]

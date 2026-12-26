@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+/data/
+# свои настройки — на машине; в git только образец
+/config.*.json
+!/config.sample.json
+/.env.local
+/.superpowers/
+# снимок схемы пишется рядом с миграциями; снимки тестовых баз — не код
+/migrations/.snapshot-aom_demo_*.json

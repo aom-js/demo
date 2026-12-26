@@ -1,0 +1,50 @@
+{
+  "name": "aom-js-demo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Пример приложения на aom-js: PostgreSQL, NATS, доступ, MCP, тесты",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "bun --watch scripts/development.ts",
+    "migrations:create": "bun scripts/migrations-create.ts",
+    "migrations:apply": "bun scripts/migrations-apply.ts",
+    "addsuperuser": "bun scripts/addsuperuser.ts",
+    "seed": "bun scripts/seed.ts",
+    "manifests": "bun --preload ./test/helpers/setup.ts scripts/manifests.ts",
+    "test": "bun test --path-ignore-patterns 'test/{live,http}/**'",
+    "test:types": "tsc --noEmit -p tsconfig.json",
+    "test:live": "AOM_TEST_DB=1 bun test test/live",
+    "test:http": "AOM_TEST_DB=1 AOM_TEST_NATS=1 bun test test/http"
+  },
+  "dependencies": {
+    "@aom-js/api": "0.4.5",
+    "@aom-js/core": "0.4.5",
+    "@aom-js/router": "0.4.5",
+    "@aom-js/schemer": "0.4.5",
+    "@aom-js/transfer": "0.4.5",
+    "@mikro-orm/core": "^7.2.4",
+    "@mikro-orm/decorators": "^7.2.4",
+    "@mikro-orm/migrations": "^7.2.4",
+    "@mikro-orm/postgresql": "^7.2.4",
+    "@nats-io/transport-node": "^3.4.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "class-validator-jsonschema": "^5.0.2",
+    "es-toolkit": "^1.51.0",
+    "formidable": "^3.5.4",
+    "libphonenumber-js": "^1.13.10",
+    "nodemailer": "^9.0.5",
+    "pino": "^10.3.1",
+    "reflect-metadata": "^0.2.2",
+    "sharp": "^0.35.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "@types/formidable": "^3.5.1",
+    "@types/node": "^26.1.2",
+    "@types/nodemailer": "^8.0.1",
+    "typescript": "^7.0.2"
+  }
+}
