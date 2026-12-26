@@ -56,7 +56,7 @@ describe("ограничения базы", () => {
       const login = (deletedAt: Date | null = null) =>
         make(Logins, { user, type: LoginTypes.EMAIL, value: "schema@test", enabled: true, deletedAt });
       await em.persist([user, login(new Date()), login()]).flush();
-      expect(em.persist(login()).flush()).rejects.toThrow(/unique/);
+      await expect(em.persist(login()).flush()).rejects.toThrow(/unique/);
     }));
 
   test("номера пользователей выдаёт база, они разные", () =>
@@ -73,7 +73,7 @@ describe("ограничения базы", () => {
       const currency = make(Currencies, { name: "Рубль", symbol: "₽", isoName: "RUB", isoCode: 643 });
       const price = (value: number) => make(ItemsPrices, { item, currency, value });
       await em.persist([item, currency, price(10.5)]).flush();
-      expect(em.persist(price(20)).flush()).rejects.toThrow(/unique/);
+      await expect(em.persist(price(20)).flush()).rejects.toThrow(/unique/);
     }));
 
   test.each(["ни одной ссылки", "две ссылки"])("вложение публикации: %s — ошибка", (kind) =>
@@ -88,7 +88,7 @@ describe("ограничения базы", () => {
         referenceName: AttachmentTypes.ITEMS,
         ...links,
       });
-      expect(em.persist(attachment).flush()).rejects.toThrow(/check/);
+      await expect(em.persist(attachment).flush()).rejects.toThrow(/check/);
     }),
   );
 });
