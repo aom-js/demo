@@ -6,5 +6,3 @@ node_modules/
 !/config.sample.json
 /.env.local
 /.superpowers/
-# снимок схемы пишется рядом с миграциями; снимки тестовых баз — не код
-/migrations/.snapshot-aom_demo_*.json

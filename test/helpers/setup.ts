@@ -34,6 +34,12 @@ if (process.env.AOM_TEST_DB === "1") {
 process.env.CONFIG_FILE = "config.sample.json";
 delete process.env.BASIC_AUTH;
 
+if (process.env.AOM_TEST_DB === "1") {
+  const { db } = await import("@/config/db");
+  await db.schema.ensureDatabase();
+  await db.migrator.up();
+}
+
 try {
   beforeEach(() => {
     publications.length = 0;
