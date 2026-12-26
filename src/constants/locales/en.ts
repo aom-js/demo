@@ -23,4 +23,6 @@ export const en: Record<keyof typeof ru, string> = {
   LOGIN_NOT_PLAIN: "Only a plain login can have a password",
   PASSWORDS_MISMATCH: "The password and its confirmation do not match",
   PASSWORD_SET: "The password has been set",
+  MARKETPLACE_IN_USE: "The marketplace is linked to countries — unlink it first",
+  CURRENCY_IN_USE: "Some items are priced in this currency",
 };

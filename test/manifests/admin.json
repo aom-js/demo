@@ -3,6 +3,849 @@
   "routes": [
     {
       "method": "delete",
+      "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Country_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Country_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountryID_PathID",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CountryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CountryID_PathValue",
+          "origin": "CountryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CountryID_Assign",
+          "origin": "CountryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CountriesData_Query",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CountriesData_ById",
+          "origin": "Country_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CountriesData_Define",
+          "origin": "CountriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Country_Delete",
+          "origin": "Country_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "Country"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
+      "path": "/api/references/currencies/id-:currencyId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currency_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currency_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrencyID_PathID",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CurrencyID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CurrencyID_PathValue",
+          "origin": "CurrencyID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CurrencyID_Assign",
+          "origin": "CurrencyID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CurrenciesData_Query",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CurrenciesData_ById",
+          "origin": "Currency_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CurrenciesData_Define",
+          "origin": "CurrenciesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Currency_Delete",
+          "origin": "Currency_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "Currency"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
+      "path": "/api/references/marketplaces/id-:marketplaceId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplace_Delete"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplace_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplaceID_PathID",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "MarketplaceID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "MarketplaceID_PathValue",
+          "origin": "MarketplaceID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "MarketplaceID_Assign",
+          "origin": "MarketplaceID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "MarketplacesData_Query",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "MarketplacesData_ById",
+          "origin": "Marketplace_Delete",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "MarketplacesData_Define",
+          "origin": "MarketplacesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Marketplace_Delete",
+          "origin": "Marketplace_Delete",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "Marketplace"
+          ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "delete",
       "path": "/api/roles/id-:roleId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -817,6 +1660,2795 @@
           "creates": [
             "Api"
           ],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/countries",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Countries_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Countries_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountriesData_Query",
+          "origin": "Countries_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Countries_Setup",
+          "origin": "Countries_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Countries"
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Countries_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Countries_Filter",
+          "origin": "Countries_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Countries"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CountriesFilter_Query",
+          "origin": "CountriesFilter_Apply",
+          "via": "before",
+          "parent": 13,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "code",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesFilter"
+            }
+          ],
+          "creates": [
+            "CountriesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CountriesFilter_Apply",
+          "origin": "Countries_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Countries_Index",
+          "origin": "Countries_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "QueryStringPager_Query",
+          "origin": "CountriesData_List",
+          "via": "before",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "CountriesData_List",
+          "origin": "Countries_Index",
+          "via": "next",
+          "viaGroup": "Countries_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Country_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Country_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountryID_PathID",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CountryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CountryID_PathValue",
+          "origin": "CountryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CountryID_Assign",
+          "origin": "CountryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CountriesData_Query",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CountriesData_ById",
+          "origin": "Country_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CountriesData_Define",
+          "origin": "CountriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Country_Index",
+          "origin": "Country_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Country"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "CountriesData_Value",
+          "origin": "Country_Index",
+          "via": "next",
+          "viaGroup": "Country_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/countries/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Countries_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Countries_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountriesData_Query",
+          "origin": "Countries_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Countries_Setup",
+          "origin": "Countries_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Countries"
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Countries_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Countries_Filter",
+          "origin": "Countries_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Countries"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CountriesFilter_Query",
+          "origin": "CountriesFilter_Apply",
+          "via": "before",
+          "parent": 13,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "code",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesFilter"
+            }
+          ],
+          "creates": [
+            "CountriesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CountriesFilter_Apply",
+          "origin": "Countries_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Countries_Total",
+          "origin": "Countries_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "CountriesData_Count",
+          "origin": "Countries_Total",
+          "via": "next",
+          "viaGroup": "Countries_Total",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/currencies",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currencies_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currencies_Index",
+          "via": "before",
+          "parent": 12,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrenciesData_Query",
+          "origin": "Currencies_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Currencies_Setup",
+          "origin": "Currencies_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Currencies"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Currencies_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Currencies_Filter",
+          "origin": "Currencies_Index",
+          "via": "before",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Currencies"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "Currencies_Index",
+          "origin": "Currencies_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "QueryStringPager_Query",
+          "origin": "CurrenciesData_List",
+          "via": "before",
+          "parent": 14,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "CurrenciesData_List",
+          "origin": "Currencies_Index",
+          "via": "next",
+          "viaGroup": "Currencies_Index",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/currencies/id-:currencyId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currency_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currency_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrencyID_PathID",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CurrencyID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CurrencyID_PathValue",
+          "origin": "CurrencyID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CurrencyID_Assign",
+          "origin": "CurrencyID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CurrenciesData_Query",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CurrenciesData_ById",
+          "origin": "Currency_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CurrenciesData_Define",
+          "origin": "CurrenciesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Currency_Index",
+          "origin": "Currency_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Currency"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "CurrenciesData_Value",
+          "origin": "Currency_Index",
+          "via": "next",
+          "viaGroup": "Currency_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/currencies/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currencies_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currencies_Total",
+          "via": "before",
+          "parent": 12,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrenciesData_Query",
+          "origin": "Currencies_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Currencies_Setup",
+          "origin": "Currencies_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Currencies"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Currencies_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Currencies_Filter",
+          "origin": "Currencies_Total",
+          "via": "before",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Currencies"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "Currencies_Total",
+          "origin": "Currencies_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CurrenciesData_Count",
+          "origin": "Currencies_Total",
+          "via": "next",
+          "viaGroup": "Currencies_Total",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/marketplaces",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplaces_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplaces_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplacesData_Query",
+          "origin": "Marketplaces_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Marketplaces_Setup",
+          "origin": "Marketplaces_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Marketplaces"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Marketplaces_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Marketplaces_Filter",
+          "origin": "Marketplaces_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Marketplaces"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "MarketplacesFilter_Query",
+          "origin": "MarketplacesFilter_Apply",
+          "via": "before",
+          "parent": 13,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesFilter"
+            }
+          ],
+          "creates": [
+            "MarketplacesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "MarketplacesFilter_Apply",
+          "origin": "Marketplaces_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Marketplaces_Index",
+          "origin": "Marketplaces_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "QueryStringPager_Query",
+          "origin": "MarketplacesData_List",
+          "via": "before",
+          "parent": 16,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "limit",
+                "offset"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [
+            "QueryStringPager"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "MarketplacesData_List",
+          "origin": "Marketplaces_Index",
+          "via": "next",
+          "viaGroup": "Marketplaces_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "QueryStringPager"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/marketplaces/id-:marketplaceId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplace_Index"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplace_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplaceID_PathID",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "MarketplaceID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "MarketplaceID_PathValue",
+          "origin": "MarketplaceID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "MarketplaceID_Assign",
+          "origin": "MarketplaceID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "MarketplacesData_Query",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "MarketplacesData_ById",
+          "origin": "Marketplace_Index",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "MarketplacesData_Define",
+          "origin": "MarketplacesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Marketplace_Index",
+          "origin": "Marketplace_Index",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [
+            "Marketplace"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "MarketplacesData_Value",
+          "origin": "Marketplace_Index",
+          "via": "next",
+          "viaGroup": "Marketplace_Index",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "get",
+      "path": "/api/references/marketplaces/total",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplaces_Total"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplaces_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplacesData_Query",
+          "origin": "Marketplaces_Setup",
+          "via": "before",
+          "parent": 9,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Marketplaces_Setup",
+          "origin": "Marketplaces_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Marketplaces"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "ReferencesFilter_Query",
+          "origin": "Marketplaces_Filter",
+          "via": "before",
+          "parent": 11,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "name",
+                "id",
+                "skipId"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [
+            "ReferencesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "Marketplaces_Filter",
+          "origin": "Marketplaces_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "Marketplaces"
+            },
+            {
+              "kind": "this",
+              "subject": "ReferencesFilter"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "MarketplacesFilter_Query",
+          "origin": "MarketplacesFilter_Apply",
+          "via": "before",
+          "parent": 13,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "query",
+              "fields": [
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesFilter"
+            }
+          ],
+          "creates": [
+            "MarketplacesFilter"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "MarketplacesFilter_Apply",
+          "origin": "Marketplaces_Total",
+          "via": "before",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesFilter"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "Marketplaces_Total",
+          "origin": "Marketplaces_Total",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "MarketplacesData_Count",
+          "origin": "Marketplaces_Total",
+          "via": "next",
+          "viaGroup": "Marketplaces_Total",
+          "parent": 14,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
           "hooks": []
         }
       ]
@@ -3667,6 +7299,997 @@
     },
     {
       "method": "patch",
+      "path": "/api/references/countries/id-:countryId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Country_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Country_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountryID_PathID",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CountryID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CountryID_PathValue",
+          "origin": "CountryID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CountryID_Assign",
+          "origin": "CountryID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CountriesData_Query",
+          "origin": "CountriesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CountriesData_ById",
+          "origin": "Country_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CountryID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CountriesData_Define",
+          "origin": "CountriesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "CountryPatchBody_Body",
+          "origin": "Country_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "marketplacesId",
+                "name",
+                "code",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CountryPatchBody"
+            }
+          ],
+          "creates": [
+            "CountryPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "Country_Patch",
+          "origin": "Country_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CountryPatchBody"
+            }
+          ],
+          "creates": [
+            "Country"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "CountriesData_Saved",
+          "origin": "Country_Patch",
+          "via": "next",
+          "viaGroup": "Country_Patch",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/references/currencies/id-:currencyId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currency_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currency_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrencyID_PathID",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "CurrencyID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "CurrencyID_PathValue",
+          "origin": "CurrencyID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CurrencyID_Assign",
+          "origin": "CurrencyID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "CurrenciesData_Query",
+          "origin": "CurrenciesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "CurrenciesData_ById",
+          "origin": "Currency_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "CurrenciesData_Define",
+          "origin": "CurrenciesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "CurrencyPatchBody_Body",
+          "origin": "Currency_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "symbol",
+                "isoName",
+                "isoCode"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyPatchBody"
+            }
+          ],
+          "creates": [
+            "CurrencyPatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "Currency_Patch",
+          "origin": "Currency_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyPatchBody"
+            }
+          ],
+          "creates": [
+            "Currency"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "CurrenciesData_Saved",
+          "origin": "Currency_Patch",
+          "via": "next",
+          "viaGroup": "Currency_Patch",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
+      "path": "/api/references/marketplaces/id-:marketplaceId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplace_Patch"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplace_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplaceID_PathID",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "input",
+          "parameters": [],
+          "creates": [
+            "MarketplaceID"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "MarketplaceID_PathValue",
+          "origin": "MarketplaceID_PathID",
+          "via": "after",
+          "parent": 8,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            },
+            {
+              "kind": "values",
+              "source": "params"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "MarketplaceID_Assign",
+          "origin": "MarketplaceID_PathValue",
+          "via": "after",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 11,
+          "step": "MarketplacesData_Query",
+          "origin": "MarketplacesData_ById",
+          "via": "before",
+          "parent": 12,
+          "kind": "collector",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 12,
+          "step": "MarketplacesData_ById",
+          "origin": "Marketplace_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplaceID"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 13,
+          "step": "MarketplacesData_Define",
+          "origin": "MarketplacesData_ById",
+          "via": "after",
+          "parent": 12,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 14,
+          "step": "MarketplacePatchBody_Body",
+          "origin": "Marketplace_Patch",
+          "via": "before",
+          "parent": 15,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "url",
+                "fontColor",
+                "bgColor",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacePatchBody"
+            }
+          ],
+          "creates": [
+            "MarketplacePatchBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 15,
+          "step": "Marketplace_Patch",
+          "origin": "Marketplace_Patch",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplacePatchBody"
+            }
+          ],
+          "creates": [
+            "Marketplace"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 16,
+          "step": "MarketplacesData_Saved",
+          "origin": "Marketplace_Patch",
+          "via": "next",
+          "viaGroup": "Marketplace_Patch",
+          "parent": 15,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "patch",
       "path": "/api/roles/id-:roleId([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
       "markers": {
         "access": {
@@ -5087,6 +9710,688 @@
             {
               "kind": "this",
               "subject": "UsersData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/references/countries",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Countries_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Countries_Tag",
+          "origin": "Countries",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Countries"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Countries_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CountryBody_Body",
+          "origin": "Countries_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "marketplacesId",
+                "name",
+                "code",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CountryBody"
+            }
+          ],
+          "creates": [
+            "CountryBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Countries_Add",
+          "origin": "Countries_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CountryBody"
+            }
+          ],
+          "creates": [
+            "CountriesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CountriesData_Saved",
+          "origin": "Countries_Add",
+          "via": "next",
+          "viaGroup": "Countries_Add",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CountriesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/references/currencies",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Currencies_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Currencies_Tag",
+          "origin": "Currencies",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Currencies"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Currencies_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "CurrencyBody_Body",
+          "origin": "Currencies_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "symbol",
+                "isoName",
+                "isoCode"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyBody"
+            }
+          ],
+          "creates": [
+            "CurrencyBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Currencies_Add",
+          "origin": "Currencies_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            },
+            {
+              "kind": "this",
+              "subject": "CurrencyBody"
+            }
+          ],
+          "creates": [
+            "CurrenciesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "CurrenciesData_Saved",
+          "origin": "Currencies_Add",
+          "via": "next",
+          "viaGroup": "Currencies_Add",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrenciesData"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        }
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/api/references/marketplaces",
+      "markers": {
+        "access": {
+          "accessPoints": [
+            "Marketplaces_Add"
+          ],
+          "accessTypes": [
+            "content"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "i": 0,
+          "step": "AccessController_Init",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "AccessController"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 1,
+          "step": "AuthHeaderToken_Required",
+          "origin": "CurrentUser_Required",
+          "via": "before",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            },
+            {
+              "kind": "values",
+              "source": "headers"
+            }
+          ],
+          "creates": [
+            "AuthHeaderToken"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 2,
+          "step": "CurrentUser_Required",
+          "origin": "CurrentStaff_Required",
+          "via": "before",
+          "parent": 4,
+          "kind": "step",
+          "parameters": [],
+          "creates": [
+            "CurrentUser",
+            "DBData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 3,
+          "step": "CurrentUser_Define",
+          "origin": "CurrentUser_Required",
+          "via": "after",
+          "parent": 2,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AuthHeaderToken"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 4,
+          "step": "CurrentStaff_Required",
+          "origin": "Api",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "CurrentUser"
+            },
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            }
+          ],
+          "creates": [
+            "CurrentStaff"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 5,
+          "step": "References_Tag",
+          "origin": "References",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "References"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 6,
+          "step": "Marketplaces_Tag",
+          "origin": "Marketplaces",
+          "via": "class-before",
+          "parent": -1,
+          "kind": "meta",
+          "parameters": [],
+          "creates": [
+            "Marketplaces"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 7,
+          "step": "AccessController_Required",
+          "origin": "Marketplaces_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "checkpoint",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "AccessController"
+            },
+            {
+              "kind": "cursor"
+            },
+            {
+              "kind": "route"
+            }
+          ],
+          "creates": [],
+          "hooks": []
+        },
+        {
+          "i": 8,
+          "step": "MarketplaceBody_Body",
+          "origin": "Marketplaces_Add",
+          "via": "before",
+          "parent": 9,
+          "kind": "input",
+          "parameters": [
+            {
+              "kind": "values",
+              "source": "body",
+              "fields": [
+                "name",
+                "url",
+                "fontColor",
+                "bgColor",
+                "enabled"
+              ]
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplaceBody"
+            }
+          ],
+          "creates": [
+            "MarketplaceBody"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 9,
+          "step": "Marketplaces_Add",
+          "origin": "Marketplaces_Add",
+          "via": "endpoint",
+          "parent": -1,
+          "kind": "handler",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
+            },
+            {
+              "kind": "this",
+              "subject": "MarketplaceBody"
+            }
+          ],
+          "creates": [
+            "MarketplacesData"
+          ],
+          "hooks": []
+        },
+        {
+          "i": 10,
+          "step": "MarketplacesData_Saved",
+          "origin": "Marketplaces_Add",
+          "via": "next",
+          "viaGroup": "Marketplaces_Add",
+          "parent": 9,
+          "kind": "step",
+          "parameters": [
+            {
+              "kind": "this",
+              "subject": "MarketplacesData"
             }
           ],
           "creates": [],
